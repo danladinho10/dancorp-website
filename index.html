@@ -376,7 +376,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
 /* trust row */
 .trust{padding:0;border-top:0;border-bottom:1px solid var(--rule)}
 .trust ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.trust li{display:flex;align-items:center;gap:12px;padding:20px clamp(12px,2vw,24px);font-weight:600;font-size:14.5px;line-height:1.35}
+.trust li{display:flex;flex-direction:column;gap:4px;padding:20px clamp(12px,2vw,24px);font-weight:500;font-size:14px;line-height:1.35;color:var(--mute)}
+.trust li b{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.02em;color:var(--ac);font-variant-numeric:tabular-nums}
 .trust li+li{border-left:1px solid var(--rule)}
 .trust svg{width:26px;height:26px;flex:none;color:var(--ac)}
 @media(max-width:860px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust li:nth-child(3){border-left:0}.trust li:nth-child(n+3){border-top:1px solid var(--rule)}}
@@ -438,12 +439,12 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
  </div>
 </div>
 
-<section class="trust" aria-label="Why clients trust us">
+<section class="trust" aria-label="Dancorp in numbers">
  <ul class="w">
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>Registered with CAC, BN 8750856</li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 13.5l19-7-5 15-4.5-5.5z"/><path d="M12 16l9.5-9.5"/></svg>Express air in under 48 hours</li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>Cold rooms for perishables</li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 4.6"/></svg>One team from China to Lagos</li>
+  <li><b>5</b><span>Business divisions</span></li>
+  <li><b>48h</b><span>Fastest air delivery</span></li>
+  <li><b>27,000+</b><span>Kg of cargo shipped in 2026</span></li>
+  <li><b>¥1.35M+</b><span>Worth of goods sourced since 2025</span></li>
  </ul>
 </section>
 
