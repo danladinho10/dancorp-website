@@ -4,41 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancorp Global Cycle Network</title>
-<meta name="claude:search" content="A company website for Dancorp Global Cycle Network, a Lagos trade and logistics group. Visitors read about its sourcing, freight, perishables, vehicle verification and tech divisions, compare shipping times on a timeline, follow how an order works and prepare a quote request. Editorial layout in white, charcoal and terracotta with large serif type, like an architecture firm or annual report site.">
-<meta name="description" content="Dancorp Global Cycle Network connects Nigerian businesses to factory-level supply worldwide: sourcing, supplier payments, freight to Lagos, perishables, VIN verification and business tech.">
+<meta name="claude:search" content="A company website for Dancorp Global Cycle Network, a Lagos trade and logistics group. Visitors read about its sourcing, freight, tech, perishables and US vehicle shipping divisions, compare shipping times on a timeline, follow how an order works and prepare a quote request. Freight-label style layout on warm off-white with one orange accent, a wide grotesk headline face, condensed figures and a consignment route visual.">
+<meta name="description" content="Dancorp Global Cycle Network connects Nigerian businesses to factory-level supply worldwide: sourcing, supplier payments, freight to Lagos, business tech, cold-stored perishables and vehicle shipping from the US.">
 <meta property="og:title" content="Dancorp Global Cycle Network">
 <meta property="og:description" content="Factory-level supply from every country, delivered to your door in Lagos.">
 <meta property="og:image" content="assets/hq.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---paper:light-dark(#ffffff,#121110);--ink:light-dark(#1b1a19,#ece8e4);--mute:light-dark(#625c57,#a8a19b);--rule:light-dark(#d8d2cd,#34302d);
---tc:#9e4f2c;--tcl:light-dark(#9e4f2c,#d9845a);--char:#1b1a19;--cmute:#a9a19a;--crule:#3b3734;
---serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--paper:#f7f5f1;--ink:#191713;--mute:#5e5852;--rule:#d9d2c8;--tcl:#c64a1c;--soft:#eee9e1;--ac:#c64a1c;--ach:#a63c15;--acx:#ffffff;
+--tc:#9e4f2c;--char:#1b1a19;--cmute:#a9a19a;--crule:#3b3734;
+--serif:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-mode=dark]{color-scheme:dark;--paper:#121110;--ink:#ece8e4;--mute:#a8a19b;--rule:#34302d;--tcl:#f07a3e;--soft:#1d1b19;--ac:#f07a3e;--ach:#ff8f57;--acx:#121110}
+body{transition:background .25s,color .25s}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--serif);font-weight:700;font-stretch:112%;margin:0;line-height:1.02;letter-spacing:-.025em}
+h3{font-stretch:100%;letter-spacing:-.01em}
 h2{font-size:clamp(34px,5vw,58px)}
 h3{font-size:24px;line-height:1.2;font-weight:500}
 p{margin:0 0 1em}
 .w{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--rule)}
 .mute{color:var(--mute)}
-.lbl{font-size:14px;color:var(--mute);display:block;margin-bottom:18px}
+.lbl{font:700 12.5px var(--sans);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase;color:var(--tcl);display:block;margin-bottom:18px}
 .ink{background:var(--char);color:#efebe7;border:0}
 .ink .mute,.ink .lbl{color:var(--cmute)}
 .tcb{background:var(--tc);color:#fff;border:0}
 .tcb .lbl,.tcb .mute{color:#f1d8cb}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;font:500 15.5px var(--sans);text-decoration:none;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s}
-.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.btn.solid:hover{background:var(--tc);border-color:var(--tc);color:#fff}
+.btn{border-radius:2px;font-weight:600}
+.btn.solid{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.btn.solid:hover{background:var(--ach);border-color:var(--ach);color:var(--acx)}
+.tcb .btn.solid{background:var(--char);border-color:var(--char);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
 .btn:not(.solid):hover{background:var(--ink);color:var(--paper)}
 .arrow{display:inline-block;transition:transform .2s}
 a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
@@ -49,21 +54,23 @@ header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1p
 header .w{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .brand img{width:34px;height:34px}
-.brand b{font:500 17px var(--serif);letter-spacing:.01em}
+.brand b{font:600 17px var(--serif);letter-spacing:-.01em}
 .brand b span{color:var(--mute);font-weight:400}
 nav{display:flex;gap:28px}
 nav a{text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
 nav a:hover,nav a.on{border-bottom-color:currentColor}
 header .btn{min-height:42px;padding:0 18px;font-size:14.5px}
-.tg{width:42px;height:42px;flex:none;border:1px solid var(--rule);background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:border-color .2s}
-.tg:hover{border-color:currentColor}.tg svg{width:18px;height:18px}.tg .sun{display:none}
+.tg{border-radius:2px;height:42px;flex:none;border:1px solid var(--ink);background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:42px;padding:0;font:500 14px var(--sans);transition:background .2s,color .2s}
+.tg:hover{background:var(--ink);color:var(--paper)}
+.tg svg{width:18px;height:18px}.tg .sun{display:none}
 :root[data-mode=dark] .tg .sun{display:block}:root[data-mode=dark] .tg .moon{display:none}
 #mb{display:none;width:44px;height:44px;border:0;background:none;color:inherit;font:500 15px var(--sans);cursor:pointer}
 @media(max-width:980px){
- nav{position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:0 clamp(18px,4vw,48px) 12px;display:none}
+ nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:0 clamp(18px,4vw,48px) 12px;display:none}
  nav.open{display:flex}
  nav a{padding:15px 0;border-bottom:1px solid var(--rule);font-size:18px}
  #mb{display:block;width:auto} header .btn{display:none}
+ header .w{gap:14px}
 }
 @media(max-width:420px){.brand b span{display:none}}
 
@@ -71,19 +78,86 @@ header .btn{min-height:42px;padding:0 18px;font-size:14.5px}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:1px solid var(--rule)}
 .hero .copy{padding:clamp(48px,8vw,110px) clamp(18px,4vw,48px) clamp(40px,6vw,72px) max(clamp(18px,4vw,48px),calc((100vw - 1280px)/2 + 48px));display:flex;flex-direction:column}
 .hero .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin-bottom:clamp(28px,5vw,56px)}
-.hero h1{font-size:clamp(44px,6.6vw,96px);line-height:.98;margin-bottom:clamp(24px,3vw,36px)}
-.hero h1 i{color:var(--tcl)}
+.hero h1{font-size:clamp(40px,5.8vw,84px);line-height:.98;font-weight:780;font-stretch:115%;letter-spacing:-.035em;margin-bottom:clamp(24px,3vw,36px)}
+.hero h1 i{color:var(--ac);font-style:normal}
 .hero p{font-size:clamp(17px,1.5vw,19px);max-width:52ch;color:var(--mute)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:28px}
-.hero figure{margin:0;position:relative;background:#e7e8ea;border-left:1px solid var(--rule)}
-.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;min-height:520px}
-.hero figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font-size:13.5px;padding:10px 16px;border-top:1px solid var(--rule);border-right:1px solid var(--rule)}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{border-left:0;border-top:1px solid var(--rule)}.hero figure img{min-height:0;aspect-ratio:4/5;max-height:80vh}.hero .copy{padding-left:clamp(18px,4vw,48px)}}
+.viz{position:relative;border-left:1px solid var(--rule);background:var(--soft);display:flex;flex-direction:column;justify-content:center;gap:0;padding:clamp(28px,4vw,56px) clamp(18px,3.5vw,48px)}
+.card{background:var(--paper);border:1px solid var(--ink);padding:0}
+.card>*{padding-left:20px;padding-right:20px}
+.card .ch{display:flex;align-items:center;gap:10px;font:700 12.5px var(--sans);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:18px}
+.card .ch .pill{margin-left:auto;color:var(--mute);font-weight:600}
+.card .ch .dt{width:9px;height:9px;background:var(--ac)}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:4px 0 18px;font-size:13.5px}
+.route b{display:block;font:800 clamp(34px,3.6vw,48px)/1 var(--serif);font-stretch:72%;letter-spacing:-.01em}
+.route span{color:var(--mute)}
+.route .end{text-align:right}
+.route svg{width:100%;height:46px;overflow:visible}
+.route .ln{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 5;fill:none;opacity:.7}
+.route .pl{fill:var(--ac)}
+.route .pt{fill:var(--paper);stroke:var(--ac);stroke-width:2}
+.steps{list-style:none;margin:0;padding-bottom:6px}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.steps li i{width:16px;height:16px;border:1.5px solid var(--mute);display:grid;place-items:center}
+.steps li.done i{background:var(--ac);border-color:var(--ac)}
+.steps li.done i::after{content:"";width:5px;height:9px;border:solid var(--acx);border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+.steps li.now i{border-color:var(--ac)}
+.steps li.now i::after{content:"";width:6px;height:6px;background:var(--ac)}
+.steps li b{font-weight:500}
+.steps li span{color:var(--mute);font-size:13px;text-align:right}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);border-top:0;background:var(--paper)}
+.modes div{padding:14px 16px}.modes div+div{border-left:1px solid var(--rule)}
+.modes b{display:block;font:700 clamp(24px,2.4vw,32px)/1 var(--serif);font-stretch:72%;color:var(--ac);margin-bottom:4px}
+.modes span{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.route .ln{animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-18}}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.viz{border-left:0;border-top:1px solid var(--rule)}.hero .copy{padding-left:clamp(18px,4vw,48px)}}
+@media(max-width:420px){.steps li{grid-template-columns:22px minmax(0,1fr)}.steps li span{grid-column:2;text-align:left;margin-top:-6px}.modes{grid-template-columns:minmax(0,1fr)}}
 
 /* reach band */
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:20px;border:1px solid var(--ink)}
+.ph figure{margin:0;position:relative;background:var(--soft);aspect-ratio:3/4;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ph figure:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;color:#fff;background:linear-gradient(to top,rgba(10,9,8,.82),rgba(10,9,8,0));display:flex;flex-direction:column;gap:4px}
+.ph figcaption b{font-weight:700;font-stretch:112%;font-size:17px;letter-spacing:-.01em}
+.ph figcaption span{font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.86)}
+.viz{overflow:hidden;background:#20333d}
+.viz>.vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.02)}
+.viz::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,22,.05),rgba(12,18,22,.38));z-index:1}
+.viz>.card,.viz>.modes{position:relative;z-index:2}
+.viz>.card{box-shadow:10px 10px 0 rgba(10,9,8,.28)}
+.viz>.modes{box-shadow:10px 10px 0 rgba(10,9,8,.28)}
+#photos .ph{border-left:0;border-right:0;margin-top:4px}
+@media(min-width:861px){#photos .ph figure{aspect-ratio:4/5}}
+.crew{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--rule)}
+.crewg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.cphoto{margin:0;position:relative;overflow:hidden;background:var(--soft);aspect-ratio:4/5;border:1px solid var(--ink)}
+.cphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.cphoto::after{content:"";position:absolute;left:0;top:0;width:56px;height:56px;background:var(--ac)}
+.ctext .lead{font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 30px;color:var(--mute);max-width:46ch}
+.roles{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.roles li{display:grid;grid-template-columns:3.2em minmax(0,11em) minmax(0,1fr);gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.roles b{font:700 15px var(--sans);font-stretch:72%;color:var(--tcl)}
+.roles span{font-weight:700;font-stretch:112%}
+.roles em{font-style:normal;color:var(--mute);font-size:15px}
+@media(max-width:860px){.crewg{grid-template-columns:minmax(0,1fr)}.cphoto{aspect-ratio:1/1}.roles li{grid-template-columns:2.6em minmax(0,1fr)}.roles em{grid-column:2}}
+.band{position:relative;min-height:clamp(360px,46vw,560px);display:flex;align-items:flex-end;overflow:hidden;background:#1b1712;color:#fff}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,9,8,.78) 0%,rgba(10,9,8,.25) 55%,rgba(10,9,8,0) 100%)}
+.bandin{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,72px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.bq{margin:0;max-width:18ch;font:800 clamp(34px,5vw,68px)/1 var(--serif);font-stretch:112%;letter-spacing:-.03em;color:#fff}
+.det .dimg{margin:0 0 22px;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--ink);background:var(--soft)}
+.det .dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cimg{margin:34px 0 0;position:relative;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--ink);background:var(--soft);max-width:520px}
+.cimg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.cimg figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font-size:13px;padding:8px 14px}
+@media(prefers-reduced-motion:no-preference){.band>img{transition:transform 1.2s ease}.band:hover>img{transform:scale(1.03)}}
+#photos{padding:clamp(56px,8vw,96px) 0}
+@media(max-width:860px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}.ph figure:hover img{transform:none}}
 .reach{padding:clamp(56px,8vw,96px) 0}
 .reach .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
-.reach p.big{font:400 clamp(28px,3.6vw,44px)/1.18 var(--serif);margin:0}
+.reach p.big{font:600 clamp(28px,3.6vw,44px)/1.18 var(--serif);margin:0}
 .reach ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.35)}
 .reach li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:15.5px}
 .reach li span{color:#f1d8cb;text-align:right}
@@ -91,7 +165,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:14.5px}
 
 /* about */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,110px)}
-.split .lead{font:400 clamp(21px,2vw,25px)/1.45 var(--serif);margin:28px 0 22px}
+.split .lead{font:600 clamp(21px,2vw,25px)/1.45 var(--serif);margin:28px 0 22px}
 .mv{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--rule);padding-top:24px}
 .mv b{display:block;font-weight:500;margin-bottom:6px}
 dl.facts{margin:0;border-top:1px solid var(--ink)}
@@ -101,11 +175,50 @@ dl.facts dd{margin:0}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.mv{grid-template-columns:minmax(0,1fr)}dl.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
 
+/* numbers */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(36px,5vw,60px)}
+.tile{padding:26px 20px 30px 0;border-bottom:1px solid var(--rule)}
+.tile b{display:block;font:700 clamp(48px,6vw,84px)/1 var(--serif);font-stretch:72%;color:var(--tcl);letter-spacing:-.02em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mute);font-size:15.5px}
+.tile .tsub{display:block;margin-top:6px;color:var(--mute);font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(48px,6vw,80px)}
+.chart{border-top:1px solid var(--ink);padding-top:22px}
+.chart h3{font:600 clamp(24px,2.4vw,30px)/1.15 var(--serif);margin-bottom:8px}
+.chart .sub{color:var(--mute);font-size:15px;margin-bottom:24px}
+.bars{display:grid;gap:6px}
+.bar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:8.2em minmax(0,1fr);align-items:center;gap:14px;min-height:46px;cursor:pointer;font-size:15px}
+.bar .tr{display:flex;align-items:center;gap:10px}
+.bar .fl{height:20px;min-width:8px;background:var(--tcl);opacity:.45;border-radius:0 4px 4px 0;transition:opacity .2s,width .8s cubic-bezier(.2,.7,.2,1)}
+.bar .v{white-space:nowrap;color:var(--mute);font-size:14px}
+.bar[aria-pressed=true] .fl{opacity:1}
+.bar[aria-pressed=true] .v{color:var(--ink)}
+.bar:focus-visible{outline:2px solid var(--tcl);outline-offset:2px}
+.scale{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:14px;font-size:12.5px;color:var(--mute);margin-top:4px}
+.scale div{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:6px}
+.est{margin-top:24px;background:var(--soft);padding:18px 20px}
+.est label{font-size:14px;max-width:16em}
+.est input,.cbm input{font-size:16px}
+.est ul{list-style:none;margin:14px 0 0;padding:0}
+.est li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.est li b{font-weight:500}
+.cbm .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cbm .out{margin:26px 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cbm .out b{font:700 clamp(48px,5.6vw,72px)/1 var(--serif);font-stretch:72%;color:var(--tcl);font-variant-numeric:tabular-nums}
+.cbm .out span{color:var(--mute)}
+.gauge{margin-top:16px;font-size:14.5px}
+.gauge .hd{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.gauge .hd span{color:var(--mute)}
+.gauge .tk{height:14px;background:var(--soft);border:1px solid var(--rule)}
+.gauge .tk i{display:block;height:100%;width:0;background:var(--tcl);transition:width .5s}
+.fine{color:var(--mute);font-size:13.5px;margin-top:18px}
+@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cbm .in{grid-template-columns:repeat(2,minmax(0,1fr))}.bar,.scale{grid-template-columns:6.6em minmax(0,1fr);gap:10px}}
+
 /* divisions index */
 .idx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,60px)}
 .idx ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .idx li{border-bottom:1px solid var(--rule)}
-.idx button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;padding:20px 0;cursor:pointer;font:400 clamp(24px,2.8vw,36px)/1.1 var(--serif);color:var(--mute);transition:color .2s}
+.idx button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;padding:20px 0;cursor:pointer;font:600 clamp(24px,2.8vw,36px)/1.1 var(--serif);color:var(--mute);transition:color .2s}
 .idx button small{font:500 14px var(--sans)}
 .idx button .arrow{font:400 22px var(--sans);opacity:0}
 .idx button:hover{color:var(--ink)}
@@ -114,7 +227,7 @@ dl.facts dd{margin:0}
 .idx button:focus-visible{outline:2px solid var(--tcl);outline-offset:-2px}
 .det{position:sticky;top:96px;align-self:start}
 .det .tag{font-size:14px;color:var(--tcl);margin-bottom:14px;display:block}
-.det h3{font:400 clamp(28px,3vw,38px)/1.1 var(--serif);margin-bottom:18px}
+.det h3{font:600 clamp(28px,3vw,38px)/1.1 var(--serif);margin-bottom:18px}
 .det p{color:var(--mute)}
 .det ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--rule)}
 .det li{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
@@ -130,7 +243,7 @@ dl.facts dd{margin:0}
 .tick.first span{transform:none}
 .tick.end span{transform:translateX(-100%)}
 .mk{all:unset;position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#efebe7;text-align:center}
-.mk b{font:400 clamp(17px,2vw,22px)/1.1 var(--serif);white-space:nowrap;padding:4px 2px}
+.mk b{font:600 clamp(17px,2vw,22px)/1.1 var(--serif);white-space:nowrap;padding:4px 2px}
 .mk i{display:block;width:1px;height:46px;background:var(--cmute);margin-top:6px}
 .mk em{display:block;width:15px;height:15px;border:1px solid #efebe7;background:var(--char);transform:rotate(45deg);margin-top:-1px;transition:background .2s}
 .mk[aria-pressed=true] em{background:#d9845a;border-color:#d9845a}
@@ -139,7 +252,7 @@ dl.facts dd{margin:0}
 .mk.last{transform:translateX(-100%);align-items:flex-end}
 .mk.last i,.mk.last em{margin-right:0}
 .shipinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);border-top:1px solid var(--crule);padding-top:28px}
-.shipinfo .t{font:400 clamp(40px,5vw,64px)/1 var(--serif);color:#d9845a}
+.shipinfo .t{font:700 clamp(44px,5.4vw,72px)/1 var(--serif);font-stretch:72%;color:#d9845a}
 .shipinfo p{color:#d3ccc6;margin:0;font-size:17px}
 .shipinfo .note{color:var(--cmute);font-size:14.5px;margin-top:14px}
 @media(max-width:620px){.ruler{height:auto;display:grid;gap:8px;margin-bottom:24px}.axis,.tick{display:none}.mk,.mk.last{position:static;transform:none;flex-direction:row;gap:14px;align-items:center;border:1px solid var(--crule);padding:12px 16px;min-height:48px}.mk i{display:none}.mk em{order:-1;margin:0}.shipinfo{grid-template-columns:minmax(0,1fr)}}
@@ -151,7 +264,7 @@ dl.facts dd{margin:0}
 .proc li{display:grid;grid-template-columns:clamp(54px,7vw,88px) minmax(0,1fr);gap:16px;padding:28px 0;border-top:1px solid var(--rule);opacity:.38;transition:opacity .4s}
 .proc li:last-child{border-bottom:1px solid var(--rule)}
 .proc li.cur{opacity:1}
-.proc li .n{font:400 clamp(40px,5vw,64px)/.9 var(--serif);color:var(--tcl)}
+.proc li .n{font:700 clamp(44px,5.4vw,72px)/.9 var(--serif);font-stretch:72%;color:var(--tcl)}
 .proc li h3{margin-bottom:6px}
 .proc li p{margin:0;color:var(--mute)}
 @media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc .stick{position:static}.proc li{opacity:1}}
@@ -163,41 +276,40 @@ dl.facts dd{margin:0}
 .filters button:focus-visible{outline:2px solid var(--tcl)}
 .svc{border-top:1px solid var(--ink)}
 .svc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,9em);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.svc b{font:400 22px/1.2 var(--serif)}
+.svc b{font:600 22px/1.2 var(--serif)}
 .svc p{margin:0;color:var(--mute);font-size:15.5px}
 .svc span{font-size:13.5px;color:var(--tcl);text-align:right}
 .svc div[hidden]{display:none}
 @media(max-width:720px){.svc div{grid-template-columns:minmax(0,1fr);gap:4px}.svc span{text-align:left;order:-1}}
 
 /* why */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,60px)}
-.why div{border-top:1px solid var(--crule);padding:24px 0 36px}
-.why h3{font:400 25px/1.2 var(--serif);margin-bottom:10px}
+.why{margin-top:clamp(36px,5vw,60px);border-bottom:1px solid var(--crule)}
+.why div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,4vw,64px);align-items:baseline;border-top:1px solid var(--crule);padding:22px 0}
+.why h3{font:600 25px/1.2 var(--serif);margin-bottom:10px}
 .why p{margin:0;color:var(--cmute);font-size:15.5px}
-@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.why div{grid-template-columns:minmax(0,1fr);gap:6px}}
 
 /* caps + sectors */
 details{border-bottom:1px solid var(--rule)}
 .caps{border-top:1px solid var(--ink);margin-top:28px}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:12px 0;font:400 21px/1.2 var(--serif)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:12px 0;font:600 21px/1.2 var(--serif)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:300 24px var(--sans);color:var(--tcl);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 18px;color:var(--mute);font-size:15.5px;max-width:58ch}
 .sec{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--ink)}
 .sec li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.sec b{font:400 21px/1.2 var(--serif)}
+.sec b{font:600 21px/1.2 var(--serif)}
 .sec span{color:var(--mute);font-size:15px}
 @media(max-width:480px){.sec li{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* ahead + leader */
 .ahead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);margin:clamp(36px,5vw,60px) 0 clamp(64px,9vw,110px)}
 .ahead div{border-top:1px solid var(--ink);padding-top:20px}
-.ahead h3{font:400 25px/1.2 var(--serif);margin-bottom:10px}
+.ahead h3{font:600 25px/1.2 var(--serif);margin-bottom:10px}
 .ahead p{margin:0;color:var(--mute);font-size:15.5px}
 .leader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);border-top:1px solid var(--rule);padding-top:36px}
-.leader blockquote{margin:0;font:400 clamp(22px,2.4vw,30px)/1.4 var(--serif)}
+.leader blockquote{margin:0;font:600 clamp(22px,2.4vw,30px)/1.4 var(--serif)}
 .leader .who b{display:block;font:500 18px var(--sans)}
 @media(max-width:820px){.ahead,.leader{grid-template-columns:minmax(0,1fr)}.ahead div{margin-bottom:28px}}
 
@@ -209,7 +321,7 @@ details p{margin:0 0 18px;color:var(--mute);font-size:15.5px;max-width:58ch}
 .ci dt{color:#f1d8cb}
 .ci dd{margin:0}
 form{background:var(--paper);color:var(--ink);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
-form h3{grid-column:1/-1;font:400 30px/1.1 var(--serif)}
+form h3{grid-column:1/-1;font:600 30px/1.1 var(--serif)}
 label{display:grid;gap:4px;font-size:13.5px;color:var(--mute)}
 label.full,form .btn,#out{grid-column:1/-1}
 input,select,textarea{font:16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:46px;width:100%}
@@ -225,42 +337,148 @@ form .btn{justify-self:start}
 @media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
+.hqg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.hqg figure{margin:0;position:relative;background:#e7e8ea}
+.hqg figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;max-height:640px}
+.hqg figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font-size:13px;padding:8px 14px}
+.hqg .lead{font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 26px;color:var(--mute)}
+@media(max-width:860px){.hqg{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--char);color:var(--cmute);padding:clamp(48px,7vw,80px) 0 32px;font-size:14px}
-footer .word{font:400 clamp(64px,15vw,210px)/.85 var(--serif);color:#efebe7;letter-spacing:-.03em;margin-bottom:clamp(28px,4vw,48px)}
+footer .word{font:600 clamp(64px,15vw,210px)/.85 var(--serif);color:#efebe7;letter-spacing:-.03em;margin-bottom:clamp(28px,4vw,48px)}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;border-top:1px solid var(--crule);padding-top:22px}
+
+/* announcement bar */
+.ann{background:var(--char,#191713);color:#f3efea;font:600 13px var(--sans);letter-spacing:.02em;text-align:center;padding:9px 16px}
+.ann a{color:inherit;text-underline-offset:3px}
+/* full-bleed photo hero */
+.hero{position:relative;display:block;min-height:clamp(600px,86vh,860px);background:#0d0d0d;color:#fff;border-bottom:0;overflow:hidden}
+.hbg{position:absolute;top:0;right:0;bottom:0;width:64%;margin:0}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0d0d 0%,rgba(13,13,13,.92) 14%,rgba(13,13,13,.55) 34%,rgba(13,13,13,0) 58%),linear-gradient(0deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,0) 28%)}
+.hero .copy{position:relative;z-index:2;max-width:1280px;margin:0 auto;min-height:inherit;padding:clamp(56px,9vw,120px) clamp(18px,4vw,48px) clamp(44px,6vw,80px)}
+.hero .copy>*{max-width:min(620px,56%)}
+.hero .meta{color:rgba(255,255,255,.7)}
+.hero h1{color:#fff}
+.hero h1 i{color:#f07a3e}
+.hero p{color:rgba(255,255,255,.82)}
+.hero .btn.solid{background:#f07a3e;border-color:#f07a3e;color:#111}
+.hero .btn.solid:hover{background:#ff8f57;border-color:#ff8f57;color:#111}
+.hero .btn:not(.solid){color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn:not(.solid):hover{background:#fff;color:#111}
+@media(max-width:860px){
+ .hero{min-height:0;display:flex;flex-direction:column}
+ .hbg{position:relative;width:100%;height:auto;aspect-ratio:4/5;max-height:78vh}
+ .hbg img{object-position:50% 12%}
+ .hbg::after{background:linear-gradient(180deg,rgba(13,13,13,0) 40%,rgba(13,13,13,.75) 78%,#0d0d0d 100%)}
+ .hero .copy{margin-top:clamp(-160px,-30vw,-90px);padding-top:0;min-height:0}
+ .hero .copy>*{max-width:none}
+}
+/* trust row */
+.trust{padding:0;border-top:0;border-bottom:1px solid var(--rule)}
+.trust ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trust li{display:flex;align-items:center;gap:12px;padding:20px clamp(12px,2vw,24px);font-weight:600;font-size:14.5px;line-height:1.35}
+.trust li+li{border-left:1px solid var(--rule)}
+.trust svg{width:26px;height:26px;flex:none;color:var(--ac)}
+@media(max-width:860px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust li:nth-child(3){border-left:0}.trust li:nth-child(n+3){border-top:1px solid var(--rule)}}
+/* order route, moved out of the hero */
+.flowg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.flow .viz{border:1px solid var(--ink);min-height:520px}
+@media(max-width:860px){.flowg{grid-template-columns:minmax(0,1fr)}.flow .viz{min-height:0}}
+/* photo to quote */
+.pq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:260px;border:1.5px dashed var(--ink);background:var(--soft);padding:28px;text-align:center;cursor:pointer;position:relative;transition:background .2s}
+.drop:hover,.drop.over{background:var(--paper)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{width:40px;height:40px;color:var(--ac)}
+.drop b{font-size:18px}
+.drop span{color:var(--mute);font-size:14.5px}
+.drop img{max-height:220px;max-width:100%;object-fit:contain;display:block}
+.pqbar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.pqmsg{color:var(--mute);font-size:14.5px;margin:14px 0 0}
+.pqres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:22px;border:1px solid var(--ink);background:var(--ink)}
+.pqres:empty{display:none}
+.pqi{background:var(--paper);display:flex;flex-direction:column;cursor:pointer;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.pqi img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--soft)}
+.pqi div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.pqi b{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pqi span{font-size:13px;color:var(--mute)}
+.pqi strong{font:700 17px var(--sans);color:var(--tcl)}
+.pqi[aria-pressed=true]{outline:3px solid var(--ac);outline-offset:-3px}
+.pqnote{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.pq{grid-template-columns:minmax(0,1fr)}.pqres{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .rv{opacity:0;transition:opacity 1s ease}
 .rv.in{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1}}
 </style>
-<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('dc-theme')}catch(e){}if(t)r.dataset.theme=t;r.dataset.mode=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('dc-theme')}catch(e){}if(t)r.dataset.theme=t;r.dataset.mode=t||'light'})()</script>
 </head>
 <body>
 
+<div class="ann">Express air from China to Lagos in under 48 hours. <a href="#pq">Get a price from a photo</a></div>
 <header>
  <div class="w">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><b>Dancorp <span>Global Cycle Network</span></b></a>
   <nav id="nav">
-   <a href="#about">About</a><a href="#divisions">Divisions</a><a href="#shipping">Shipping</a><a href="#process">Process</a><a href="#services">Services</a><a href="#contact">Contact</a>
+   <a href="#about">About</a><a href="#numbers">Numbers</a><a href="#divisions">Divisions</a><a href="#shipping">Shipping</a><a href="#process">Process</a><a href="#services">Services</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn solid" href="#contact">Request a quote</a>
-  <button class="tg" id="tg" type="button" aria-label="Switch to dark mode" title="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button class="tg" id="tg" type="button" aria-label="Switch to dark mode" title="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
   <button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
  </div>
 </header>
 
 <div class="hero" id="top">
+ <figure class="hbg"><img src="assets/phhero.jpg" alt="Smiling man with arms crossed, wearing a white T-shirt with the Dancorp logo" width="1000" height="1272" fetchpriority="high" decoding="async"></figure>
  <div class="copy">
   <div class="meta"><span>Lagos, Nigeria</span><span>Founded 2025</span><span>CAC BN 8750856</span></div>
   <h1>The world's factories, <i>delivered</i> to Nigerian business.</h1>
   <p>We source, pay, ship and deliver, so you buy at source prices without the risk of dealing with overseas suppliers yourself.</p>
-  <div class="cta"><a class="btn solid" href="#contact">Request a quote <span class="arrow">→</span></a><a class="btn" href="#divisions">What we do</a></div>
+  <div class="cta"><a class="btn solid" href="#contact">Request a quote <span class="arrow">→</span></a><a class="btn" href="https://wa.me/8617098929646"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Chat on WhatsApp</a></div>
  </div>
- <figure>
-  <img src="assets/hq.jpg" alt="The Dancorp headquarters, a modern grey three-storey building behind black gates" width="888" height="1533">
-  <figcaption>Dancorp headquarters</figcaption>
- </figure>
 </div>
+
+<section class="trust" aria-label="Why clients trust us">
+ <ul class="w">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>Registered with CAC, BN 8750856</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 13.5l19-7-5 15-4.5-5.5z"/><path d="M12 16l9.5-9.5"/></svg>Express air in under 48 hours</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>Cold rooms for perishables</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 4.6"/></svg>One team from China to Lagos</li>
+ </ul>
+</section>
+
+<section class="flow" aria-label="How an order moves">
+ <div class="w flowg">
+  <div class="rv">
+   <span class="lbl">How an order moves</span>
+   <h2>Guangzhou to Lagos, one tracked route.</h2>
+   <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:44ch">Every order follows the same five steps, and you always know which one it has reached.</p>
+  </div>
+ <div class="viz" role="img" aria-label="Illustration of how an order moves from a supplier in China to a business in Lagos">
+  <img class="vbg" src="assets/phship.jpg" alt="" width="640" height="852" loading="lazy" decoding="async">
+  <div class="card">
+   <div class="ch"><span class="dt"></span>Consignment route<span class="pill">Illustration</span></div>
+   <div class="route">
+    <div><b>CAN</b><span>Guangzhou, China</span></div>
+    <svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path class="ln" d="M6 38 Q100 -10 194 38"/><circle class="pt" cx="6" cy="38" r="4"/><circle class="pt" cx="194" cy="38" r="4"/><path class="pl" d="M96 10l10 4-10 4 2-4z"/></svg>
+    <div class="end"><b>LOS</b><span>Lagos, Nigeria</span></div>
+   </div>
+   <ol class="steps">
+    <li class="done"><i></i><b>Request</b><span>Link or photo</span></li>
+    <li class="done"><i></i><b>Sourced and paid</b><span>Supplier paid in yuan</span></li>
+    <li class="now"><i></i><b>Consolidated</b><span>Guangzhou warehouse</span></li>
+    <li><i></i><b>Shipped</b><span>Air or sea</span></li>
+    <li><i></i><b>Delivered</b><span>Weighed and billed in Lagos</span></li>
+   </ol>
+  </div>
+  <div class="modes">
+   <div><b>48h</b><span>Express air</span></div>
+   <div><b>7 days</b><span>Standard air</span></div>
+   <div><b>2 months</b><span>Sea freight</span></div>
+  </div>
+ </div>
+ </div>
+</section>
 
 <section class="tcb reach">
  <div class="w">
@@ -273,13 +491,46 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
  </div>
 </section>
 
+<section id="photos" aria-label="What we move">
+ <div class="w">
+  <p class="lbl">What we move</p>
+ </div>
+  <div class="ph">
+  <figure><img src="assets/phport.jpg" alt="Shipping containers stacked at a port under a blue sky" loading="lazy" decoding="async" width="717" height="952"><figcaption><b>Sea freight</b><span>Full and shared containers, about 2 months to Lagos</span></figcaption></figure>
+  <figure><img src="assets/phair.jpg" alt="Ground crew loading cargo onto a passenger jet" loading="lazy" decoding="async" width="717" height="952"><figcaption><b>Air freight</b><span>Express in under 48 hours or standard in about 7 days</span></figcaption></figure>
+  <figure><img src="assets/phwarehouse.jpg" alt="Cartons stacked high in a warehouse" loading="lazy" decoding="async" width="717" height="952"><figcaption><b>Consolidation</b><span>Orders from many suppliers packed into one shipment</span></figcaption></figure>
+  <figure><img src="assets/phproduce.jpg" alt="Crates of strawberries, berries and mushrooms" loading="lazy" decoding="async" width="717" height="952"><figcaption><b>Fresh produce</b><span>Perishables kept at the right temperature in cold rooms</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="pq" aria-label="Get a price from a photo">
+ <div class="w pq">
+  <div class="rv">
+   <span class="lbl">Price from a photo</span>
+   <h2>Snap it. We'll find it.</h2>
+   <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:42ch">Upload a photo of any product. We match it with factory listings and show you an estimated price in naira before you order.</p>
+   <p class="pqnote">Estimates cover the product only. Shipping is added once we know the weight and how fast you want it.</p>
+  </div>
+  <div>
+   <label class="drop" id="pqdrop">
+    <input type="file" id="pqfile" accept="image/*" aria-label="Upload a product photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>
+    <b>Upload a product photo</b><span>Take a picture or choose one from your phone. JPG or PNG.</span>
+   </label>
+   <div class="pqbar"><button class="btn solid" type="button" id="pqgo" disabled>Find matching products <span class="arrow">&rarr;</span></button><a class="btn" id="pqwa" href="https://wa.me/8617098929646">Get an exact quote on WhatsApp</a></div>
+   <p class="pqmsg" id="pqmsg" role="status" aria-live="polite"></p>
+   <div class="pqres" id="pqres"></div>
+  </div>
+ </div>
+</section>
+
 <section id="about">
  <div class="w split">
   <div class="rv">
    <span class="lbl">Who we are</span>
    <h2>A Lagos trade and logistics group.</h2>
    <p class="lead">Dancorp Global Cycle Network connects Nigerian businesses directly to factory-level supply in every country.</p>
-   <p class="mute">The group runs five lines of business: product sourcing and procurement, cargo and freight logistics, imports of fresh roses, perishables and livestock, vehicle verification for the Nigerian used-car market, and app development and automation.</p>
+   <p class="mute">The group runs five lines of business: product sourcing and procurement, cargo and freight logistics, app development and automation, imports of fresh and agricultural produce, botanicals and flowers, and livestock, backed by our own cold rooms, and vehicle shipping from the US, with VIN checks before you buy.</p>
    <div class="mv">
     <div><b>Mission</b><span class="mute">Give African retailers and businesses direct, reliable access to global supply at the best possible landed cost.</span></div>
     <div><b>Vision</b><span class="mute">Become Africa's most trusted supply-chain network, built on the trade data that flows through it.</span></div>
@@ -292,6 +543,56 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
  </div>
 </section>
 
+<section class="crew" aria-label="Our team">
+ <div class="w crewg">
+  <figure class="rv cphoto">
+   <img src="assets/phteam.jpg" alt="Smiling man in a white shirt with the Dancorp logo" width="720" height="900" loading="lazy" decoding="async">
+  </figure>
+  <div class="rv ctext">
+   <span class="lbl">Our team</span>
+   <h2>One team, from the first message to your door.</h2>
+   <p class="lead">The same Dancorp team finds your supplier, pays them, books the freight and delivers in Lagos, so you always know who to ask.</p>
+   <ol class="roles">
+    <li><b>01</b><span>Sourcing desk</span><em>Finds and checks suppliers, in Mandarin</em></li>
+    <li><b>02</b><span>Freight desk</span><em>Consolidates, ships and tracks every carton</em></li>
+    <li><b>03</b><span>Lagos desk</span><em>Weighs, bills and delivers to your door</em></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section id="numbers">
+ <div class="w">
+  <span class="lbl">By the numbers</span>
+  <h2>How Dancorp works, in figures.</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="charts">
+   <div class="chart">
+    <h3>Time to Lagos</h3>
+    <p class="sub">Days from our Guangzhou warehouse to Lagos. Tap a bar to compare.</p>
+    <div class="bars" id="bars"></div>
+    <div class="est">
+     <label>If your goods leave China on<input type="date" id="shipdate"></label>
+     <ul id="arrive" aria-live="polite"></ul>
+    </div>
+   </div>
+   <div class="chart cbm">
+    <h3>Carton volume calculator</h3>
+    <p class="sub">Sea freight is priced by volume, in cubic metres (CBM). Enter your carton size to see how much space it takes.</p>
+    <div class="in">
+     <label>Length, cm<input id="c-l" type="number" inputmode="decimal" min="0" value="60"></label>
+     <label>Width, cm<input id="c-w" type="number" inputmode="decimal" min="0" value="40"></label>
+     <label>Height, cm<input id="c-h" type="number" inputmode="decimal" min="0" value="40"></label>
+     <label>Cartons<input id="c-n" type="number" inputmode="numeric" min="0" value="10"></label>
+    </div>
+    <div class="out" aria-live="polite"><b id="c-out">0.96</b><span>CBM in total</span></div>
+    <div id="gauges"></div>
+    <p class="fine">Container sizes are typical usable volumes. Send us your carton sizes and we'll quote the exact freight.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="divisions">
  <div class="w">
   <span class="lbl">Business divisions</span>
@@ -300,6 +601,14 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
    <ol id="divlist" role="tablist" aria-label="Divisions"></ol>
    <div class="det" id="det" role="tabpanel" aria-live="polite"></div>
   </div>
+ </div>
+</section>
+
+<section class="band" aria-label="From any factory to Lagos">
+ <img src="assets/phband.jpg" alt="Container ship stacked with cargo, sailing at sunset" width="1204" height="542" loading="lazy" decoding="async">
+ <div class="w bandin">
+  <p class="bq">From any factory in the world to your shop in Lagos.</p>
+  <a class="btn solid" href="#contact">Start an order <span class="arrow">→</span></a>
  </div>
 </section>
 
@@ -375,6 +684,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
    <h2>Tell us what you want to buy.</h2>
    <p style="font-size:18px;max-width:44ch">Send a product link or photo, the quantity and your target price. We'll find the best supplier and quote you in naira.</p>
    <dl class="ci" id="ci"></dl>
+   <figure class="cimg"><img src="assets/phcall.jpg" alt="Woman on a phone call with a laptop on her lap" width="699" height="932" loading="lazy" decoding="async"><figcaption>Send a photo of what you need on WhatsApp</figcaption></figure>
   </div>
   <form id="quote" novalidate>
    <h3>Request a quote</h3>
@@ -390,6 +700,26 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
    <button class="btn solid" type="submit">Prepare my request <span class="arrow">→</span></button>
    <div id="out" role="status"></div>
   </form>
+ </div>
+</section>
+
+<section id="hq">
+ <div class="w hqg">
+  <figure class="rv">
+   <img src="assets/hq.jpg" alt="The Dancorp headquarters, a modern grey three-storey building behind black gates" width="888" height="1533" loading="lazy">
+   <figcaption>Dancorp headquarters, Lagos</figcaption>
+  </figure>
+  <div class="rv">
+   <span class="lbl">Our headquarters</span>
+   <h2>Based in Lagos, registered in Nigeria.</h2>
+   <p class="lead">Dancorp Global Cycle Network runs from its own headquarters in Lagos, where our team handles sourcing, freight and delivery for every client.</p>
+   <dl class="facts">
+    <div><dt>Registration</dt><dd>CAC BN 8750856, registered 27 August 2025</dd></div>
+    <div><dt>Headquarters</dt><dd>Lagos, Nigeria</dd></div>
+    <div><dt>Banking partners</dt><dd>Zenith Bank, Polaris Bank</dd></div>
+   </dl>
+   <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn solid" href="#contact">Request a quote <span class="arrow">→</span></a></div>
+  </div>
  </div>
 </section>
 
@@ -412,21 +742,50 @@ const facts=[['Legal name','Dancorp Global Cycle Network'],['Headquarters','Lago
 $('#facts').innerHTML=facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 
 const divs=[
- {n:'Sourcing and procurement',tag:'Dancorp Global Cycle Network',h:'Our flagship business.',p:'We find, buy and quality-check products from manufacturers and wholesalers worldwide, mainly in China, for Nigerian retailers. Send a product link or just a photo; we find the best supplier, negotiate, pay them in their own currency and manage the order to delivery.',l:['Consumer electronics','Pro-audio equipment','Toys and plush goods','Gift packaging','Industrial machinery']},
- {n:'Cargo and freight',tag:'Cargo and freight logistics',h:'From Guangzhou to your door.',p:'We move goods from our consolidation warehouse in Guangzhou to Lagos by air, express or sea. Small orders from many suppliers are consolidated into shared cartons, weighed per client on arrival and delivered to your door. Every shipment is tracked from supplier dispatch to final delivery.',l:['Express air, standard air and sea freight','Consolidation of many suppliers','Per-client weighing on arrival','Tracking from dispatch to delivery']},
- {n:'Perishables and livestock',tag:'Fresh roses, perishables and livestock',h:'Fresh imports, kept fresh.',p:'We import fresh roses and other perishable products for retail and wholesale buyers in Lagos, and we also import livestock. A purpose-built cold room keeps flowers and other perishables at 0.5–2°C and 90–95% humidity for longer shelf life.',l:['Fresh roses','Other perishable products','Livestock','Cold room storage']},
- {n:'VIN verification',tag:'VIN verification platform',h:'Know the car before you bid.',p:'A web platform that checks the history of imported used cars (tokunbo) before purchase. It also calculates the full landed cost of a car bought at US auctions such as Copart, including buyer premiums and every Nigerian import levy, so buyers know the true cost before they bid.',l:['Used-car history checks','US auction landed-cost calculator','Buyer premiums and Nigerian levies included']},
- {n:'Apps and automation',tag:'Dancorp Tech',h:'Software for growing companies.',p:'We build web apps, business tools and workflow automations, using the same stack that powers our own platforms.',l:['Custom dashboards','Order and inventory systems','WhatsApp and Google Sheets automations','AI-assisted workflows','Security testing of existing apps']}
+ {n:'Sourcing and procurement',i:'assets/phfactory.jpg',a:'Workers checking products on a factory floor',tag:'Dancorp Global Cycle Network',h:'Our flagship business.',p:'We find, buy and quality-check products from manufacturers and wholesalers worldwide, mainly in China, for Nigerian retailers. Send a product link or just a photo; we find the best supplier, negotiate, pay them in their own currency and manage the order to delivery.',l:['Consumer electronics','Pro-audio equipment','Toys and plush goods','Gift packaging','Industrial machinery']},
+ {n:'Cargo and freight',i:'assets/phcrew.jpg',a:'Team member in a Dancorp polo checking a delivery list beside stacked cartons',tag:'Cargo and freight logistics',h:'From Guangzhou to your door.',p:'We move goods from our consolidation warehouse in Guangzhou to Lagos by air, express or sea. Small orders from many suppliers are consolidated into shared cartons, weighed per client on arrival and delivered to your door. Every shipment is tracked from supplier dispatch to final delivery.',l:['Express air, standard air and sea freight','Consolidation of many suppliers','Per-client weighing on arrival','Tracking from dispatch to delivery']},
+ {n:'Apps and automation',i:'assets/phcode.jpg',a:'Developer writing code on a monitor',tag:'Dancorp Tech',h:'Software for growing companies.',p:'We build web apps, business tools and workflow automations, using the same stack that powers our own platforms.',l:['Custom dashboards','Order and inventory systems','WhatsApp and Google Sheets automations','AI-assisted workflows','Security testing of existing apps']},
+ {n:'Produce, botanicals and livestock',i:'assets/phcattle.jpg',a:'Herder standing with white cattle in a green field',tag:'Perishables and cold storage',h:'Fresh imports, kept fresh.',p:'We import fresh and agricultural produce, botanicals and flowers for retail and wholesale buyers in Lagos, and we also import livestock. Our own cold rooms and storage keep every perishable at its right temperature and humidity, so goods stay fresh for longer.',l:['Fresh and agricultural produce','Botanicals and flowers','Livestock','Cold rooms at the right temperature for each product']},
+ {n:'US vehicle shipping',i:'assets/phcars.jpg',a:'Rows of new cars lined up at a port for shipping',tag:'Vehicles from the US, with VIN checks',h:'Know the car before you ship it.',p:'We ship vehicles from the US to Nigeria. Before you buy, our VIN verification tool checks the history of the used car (tokunbo) and works out its full landed cost from US auctions such as Copart, including buyer premiums and every Nigerian import levy.',l:['Vehicle shipping from the US','VIN history checks before purchase','Landed-cost estimate with Nigerian levies']}
 ];
 let di=0;const dl=$('#divlist'),det=$('#det');
 dl.innerHTML=divs.map((d,i)=>`<li><button role="tab" id="dv${i}" aria-controls="det" aria-selected="${i===0}"><small>${i+1}</small><span>${esc(d.n)}</span><span class="arrow">→</span></button></li>`).join('');
 const btns=[...dl.querySelectorAll('button')];
 const showDiv=(i,scroll)=>{di=i;const d=divs[i];btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});det.setAttribute('aria-labelledby','dv'+i);
- det.innerHTML=`<div class="swap"><span class="tag">${esc(d.tag)}</span><h3>${esc(d.h)}</h3><p>${esc(d.p)}</p><ul>${d.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ det.innerHTML=`<div class="swap"><figure class="dimg"><img src="${d.i}" alt="${esc(d.a)}" width="1165" height="776" decoding="async"></figure><span class="tag">${esc(d.tag)}</span><h3>${esc(d.h)}</h3><p>${esc(d.p)}</p><ul>${d.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
  if(scroll&&matchMedia('(max-width:860px)').matches)det.scrollIntoView({behavior:'smooth',block:'start'});};
 btns.forEach((b,i)=>b.addEventListener('click',()=>showDiv(i,true)));
 dl.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(di+k+divs.length)%divs.length;showDiv(n,false);btns[n].focus()});
 showDiv(0,false);
+
+/* numbers: tiles, transit chart, arrival estimate, CBM calculator */
+const TILES=[['5','Business divisions'],['6','Sourcing platforms we buy on'],['3','Shipping options to Lagos'],['48h','Fastest air delivery'],['27,000+','Kg of cargo shipped in 2026'],['¥1.35M+','Worth of goods sourced since 2025','≈ ₦317M+ at ₦235 to ¥1']];
+$('#tiles').innerHTML=TILES.map(([v,l,x])=>`<div class="tile"><b data-v="${esc(v)}">${esc(v)}</b><span>${esc(l)}</span>${x?`<small class="tsub">${esc(x)}</small>`:''}</div>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,v=b.dataset.v,m=v.match(/^(\d+)(.*)$/);if(!m||v.includes('–'))return;const n=+m[1],t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});document.querySelectorAll('.tile b').forEach(b=>io.observe(b))}
+const TR=[{n:'Express air',d:2,t:'Under 48 hours'},{n:'Standard air',d:7,t:'About 7 days'},{n:'Sea freight',d:60,t:'About 2 months'}];
+const bars=$('#bars');
+bars.innerHTML=TR.map((m,i)=>`<button class="bar" type="button" aria-pressed="false"><span>${esc(m.n)}</span><span class="tr"><span class="fl" style="width:0"></span><span class="v">${esc(m.t)}</span></span></button>`).join('');
+const bb=[...bars.querySelectorAll('.bar')];
+const grow=()=>bb.forEach((b,i)=>{b.querySelector('.fl').style.width=`calc((100% - 7.5em) * ${TR[i].d/60})`});
+if('IntersectionObserver' in window&&!reduce){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){grow();io2.disconnect()}},{threshold:.4});io2.observe(bars)}else grow();
+const sd=$('#shipdate'),arr=$('#arrive');
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date();sd.value=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+let pick=1;
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const showArr=()=>{const p=(sd.value||'').split('-').map(Number);const base=p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):new Date();
+ bb.forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));
+ arr.innerHTML=TR.map((m,i)=>{const d=new Date(base);d.setDate(d.getDate()+m.d);return `<li${i===pick?' style="color:var(--tcl)"':''}><b>${esc(m.n)}</b><span>around ${esc(fmt(d))}</span></li>`}).join('');};
+bb.forEach((b,i)=>b.addEventListener('click',()=>{pick=i;showArr()}));
+sd.addEventListener('change',showArr);sd.addEventListener('input',showArr);showArr();
+const CONT=[['20ft container',33],['40ft container',67]];
+$('#gauges').innerHTML=CONT.map(([n])=>`<div class="gauge"><div class="hd"><b>${esc(n)}</b><span></span></div><div class="tk"><i></i></div></div>`).join('');
+const gs=[...document.querySelectorAll('.gauge')];
+const calc=()=>{const g=id=>Math.max(0,parseFloat($(id).value)||0);const v=g('#c-l')*g('#c-w')*g('#c-h')/1e6*g('#c-n');
+ $('#c-out').textContent=v<10?v.toFixed(2):v.toFixed(1);
+ gs.forEach((el,i)=>{const pc=v/CONT[i][1]*100;el.querySelector('i').style.width=Math.min(100,pc)+'%';el.querySelector('.hd span').textContent=pc>100?`${(v/CONT[i][1]).toFixed(1)} containers`:`${pc<1&&pc>0?'under 1':Math.round(pc)}% full`})};
+['#c-l','#c-w','#c-h','#c-n'].forEach(id=>$(id).addEventListener('input',calc));calc();
 
 /* shipping ruler, log scale from 1 to 60 days */
 const pos=d=>Math.log(d)/Math.log(60)*100;
@@ -446,7 +805,7 @@ const lis=[...sl.children];lis[0].classList.add('cur');
 const stepIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){lis.forEach(l=>l.classList.remove('cur'));en.target.classList.add('cur')}}),{rootMargin:'-45% 0px -45% 0px'});
 lis.forEach(l=>stepIO.observe(l));
 
-const svcs=[['Trade','Product sourcing','Supplier search from a link or photo, price negotiation, quality checks, bulk and small orders.'],['Trade','Supplier payments','Paying overseas suppliers in their own currency, including yuan, on your behalf.'],['Logistics','Freight forwarding','Express air (under 48 hours), standard air (about 7 days), sea freight (about 2 months).'],['Logistics','Consolidation and delivery','Combining goods from many suppliers, per-client weighing, tracking and door delivery in Lagos.'],['Trade','Industrial equipment sourcing','Machinery sourcing with full landed-cost estimates.'],['Trade','Retail agency','Linking Nigerian retailers to factory-level prices.'],['Perishables','Perishables and livestock','Fresh roses, other perishable products and livestock, for retail and wholesale.'],['Automotive','VIN verification','Used-car history checks and a landed-cost calculator for US auction cars.'],['Technology','App development','Custom web apps, dashboards, order and inventory systems.'],['Technology','Business automation','WhatsApp, Google Sheets and AI-assisted workflow automations.'],['Technology','Security testing','Penetration testing of web apps and systems.']];
+const svcs=[['Trade','Product sourcing','Supplier search from a link or photo, price negotiation, quality checks, bulk and small orders.'],['Trade','Supplier payments','Paying overseas suppliers in their own currency, including yuan, on your behalf.'],['Logistics','Freight forwarding','Express air (under 48 hours), standard air (about 7 days), sea freight (about 2 months).'],['Logistics','Consolidation and delivery','Combining goods from many suppliers, per-client weighing, tracking and door delivery in Lagos.'],['Trade','Industrial equipment sourcing','Machinery sourcing with full landed-cost estimates.'],['Trade','Retail agency','Linking Nigerian retailers to factory-level prices.'],['Technology','App development','Custom web apps, dashboards, order and inventory systems.'],['Technology','Business automation','WhatsApp, Google Sheets and AI-assisted workflow automations.'],['Technology','Security testing','Penetration testing of web apps and systems.'],['Perishables','Perishables and cold storage','Fresh and agricultural produce, botanicals and flowers, and livestock, with perishables kept in our own cold rooms at the right temperature.'],['Automotive','US vehicle shipping','Cars shipped from US auctions to Nigeria, with VIN history checks and a full landed-cost estimate.']];
 const cats=['All services',...new Set(svcs.map(s=>s[0]))];
 $('#filters').innerHTML=cats.map((c,i)=>`<button aria-pressed="${i===0}">${esc(c)}</button>`).join('');
 $('#svc').innerHTML=svcs.map(([c,h,p])=>`<div data-c="${esc(c)}"><b>${esc(h)}</b><p>${esc(p)}</p><span>${esc(c)}</span></div>`).join('');
@@ -457,11 +816,11 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 const why=[['Source prices','We buy directly from factories and wholesalers, so you pay close to what local buyers pay.'],['No language or payment barrier','We work in Mandarin and settle suppliers in yuan, so you never deal with foreign payments.'],['One partner, end to end','Sourcing, payment, shipping and delivery sit with one team and one point of contact.'],['Flexible shipping','Express in under 48 hours, standard air in about 7 days, or sea freight for bulk at the lowest cost.'],['Small orders welcome','Consolidation lets you mix items from many suppliers in one shipment.'],['Pay freight on arrival','Freight is billed only after your goods land in Lagos.']];
 $('#whygrid').innerHTML=why.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 
-const caps=[['Software and automation','Full-stack development (NestJS, Next.js, PostgreSQL), AI-assisted app building, workflow automation and penetration testing.'],['China trade','1688, Taobao, Tmall, Xianyu, Pinduoduo and WeChat sourcing, with working Mandarin.'],['Logistics','Volume-based (CBM) freight costing, consolidation, shipment tracking and reconciliation.'],['Cross-border payments','Yuan settlement via Alipay and XTransfer, FX sourcing, Form M and letters of credit.'],['Cost modelling','Landed-cost models for goods, machinery and vehicles, including Nigerian duties and levies.'],['Cold chain','Cold room design and storage of fresh flowers and other perishables.'],['Growth and operations','TikTok and Meta ads, WhatsApp Business systems, sales team design and staff procedures.']];
+const caps=[['China trade','1688, Taobao, Tmall, Xianyu, Pinduoduo and WeChat sourcing, with working Mandarin.'],['Logistics','Volume-based (CBM) freight costing, consolidation, shipment tracking and reconciliation.'],['Software and automation','Full-stack development (NestJS, Next.js, PostgreSQL), AI-assisted app building, workflow automation and penetration testing.'],['Cross-border payments','Yuan settlement via Alipay and XTransfer, FX sourcing, Form M and letters of credit.'],['Cost modelling','Landed-cost models for goods, machinery and vehicles, including Nigerian duties and levies.'],['Cold chain','Cold rooms and storage that keep fresh produce, flowers and other perishables at the right temperature for each product.'],['Growth and operations','TikTok and Meta ads, WhatsApp Business systems, sales team design and staff procedures.']];
 const capsEl=$('#caps');capsEl.innerHTML=caps.map(([h,p],i)=>`<details${i===0?' open':''}><summary>${esc(h)}</summary><p>${esc(p)}</p></details>`).join('');
 capsEl.addEventListener('toggle',e=>{if(e.target.open)capsEl.querySelectorAll('details').forEach(d=>{if(d!==e.target)d.open=false})},true);
 
-const sectors=[['Gifts and toys','Plush toys, dolls, gift packaging and gift items'],['Consumer electronics','Smartphones and accessories'],['Pro audio','Speakers, amplifiers and event sound equipment'],['Industrial equipment','Packaging and processing machinery'],['Agriculture and perishables','Fresh roses, other perishable products and livestock'],['Automotive','Used-car buyers and dealers']];
+const sectors=[['Gifts and toys','Plush toys, dolls, gift packaging and gift items'],['Consumer electronics','Smartphones and accessories'],['Pro audio','Speakers, amplifiers and event sound equipment'],['Industrial equipment','Packaging and processing machinery'],['Agriculture and perishables','Fresh and agricultural produce, botanicals and flowers, and livestock'],['Automotive','Used-car buyers and dealers']];
 $('#sectors').innerHTML=sectors.map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');
 
 const ahead=[['Wider reach','Market agents across Lagos Island trading hubs, plus online channels on WhatsApp and TikTok.'],['Stronger trade rails','Finance (Form M and letters of credit) and direct supplier payment channels in China and Hong Kong.'],['Supply-chain intelligence','Using pricing, demand and shipping data from our network to help African businesses buy smarter.']];
@@ -493,6 +852,29 @@ const revealIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting
 document.querySelectorAll('.rv').forEach(el=>revealIO.observe(el));
 }
 </script>
-<script>(function(){var r=document.documentElement,b=document.getElementById('tg');function lab(){b.setAttribute('aria-label',r.dataset.mode==='dark'?'Switch to light mode':'Switch to dark mode')}lab();b.addEventListener('click',function(){var m=r.dataset.mode==='dark'?'light':'dark';r.dataset.theme=m;r.dataset.mode=m;try{localStorage.setItem('dc-theme',m)}catch(e){}lab()});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){if(!r.dataset.theme){r.dataset.mode=e.matches?'dark':'light';lab()}})})()</script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('tg');function lab(){var d=r.dataset.mode==='dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');var w=document.getElementById('tgw');if(w)w.textContent=d?'Light':'Dark'}lab();b.addEventListener('click',function(){var m=r.dataset.mode==='dark'?'light':'dark';r.dataset.theme=m;r.dataset.mode=m;try{localStorage.setItem('dc-theme',m)}catch(e){}lab()});})()
+/* photo to quote */
+(function(){
+const f=$('#pqfile'),go=$('#pqgo'),msg=$('#pqmsg'),res=$('#pqres'),drop=$('#pqdrop'),wa=$('#pqwa');
+if(!f)return;
+let b64=null,pick=null;const WA='https://wa.me/8617098929646?text=';
+const setWa=()=>{let t='Hello Dancorp, I want a quote for a product I found with your photo search.';if(pick)t+=' Item: '+pick+'.';t+=' I will send the photo here.';wa.href=WA+encodeURIComponent(t)};setWa();
+const shrink=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,m=900,q=.82,out;for(let k=0;k<8;k++){const sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length*.75<95000)break;if(q>.55)q-=.1;else m=Math.round(m*.8)}URL.revokeObjectURL(u);ok(out)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u});
+f.addEventListener('change',async()=>{const file=f.files&&f.files[0];if(!file)return;msg.textContent='Preparing your photo...';res.innerHTML='';pick=null;setWa();
+ try{const d=await shrink(file);b64=d.split(',')[1];drop.querySelectorAll('img').forEach(e=>e.remove());const pv=new Image();pv.src=d;pv.alt='Your photo';drop.insertBefore(pv,drop.querySelector('b'));drop.querySelector('svg').style.display='none';go.disabled=false;msg.textContent='Photo ready. Tap Find matching products.'}catch(e){msg.textContent='That file could not be read. Try a JPG or PNG photo.'}});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length){f.files=e.dataTransfer.files;f.dispatchEvent(new Event('change'))}});
+const naira=n=>'\u20a6'+Math.round(n).toLocaleString('en-NG');
+go.addEventListener('click',async()=>{if(!b64)return;go.disabled=true;msg.textContent='Searching factory listings...';res.innerHTML='';
+ try{const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:b64})});if(!r.ok)throw new Error(r.status);const j=await r.json();const it=(j.items||[]).slice(0,6);
+  if(!it.length){msg.textContent='We could not find a close match. Send the photo on WhatsApp and our sourcing desk will look for you.';return}
+  msg.textContent=j.priced?'Closest matches, with estimated product prices in naira. Tap one to include it in your WhatsApp request.':'Closest matches. Tap one and send it on WhatsApp for a price in naira.';
+  res.innerHTML=it.map((x,i)=>`<button type="button" class="pqi" aria-pressed="false" data-i="${i}"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>${esc(x.title)}</b>${x.ngn?`<strong>From ${naira(x.ngn)}</strong>`:''}${x.moq?`<span>Minimum order ${esc(String(x.moq))}</span>`:''}</div></button>`).join('');
+  res.querySelectorAll('.pqi').forEach(b=>b.addEventListener('click',()=>{res.querySelectorAll('.pqi').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const x=it[+b.dataset.i];pick=x.title+(x.ngn?' (estimate from '+naira(x.ngn)+')':'');setWa()}));
+ }catch(e){msg.textContent='Photo search is not available right now. Send the photo on WhatsApp and we will quote you in naira.'}
+ finally{go.disabled=false}});
+})();
+</script>
 </body>
 </html>
