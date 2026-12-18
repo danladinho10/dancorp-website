@@ -4,7 +4,7 @@
 //   NGN_PER_CNY      optional, naira per yuan (default 240, set Dec 17)
 //   MARKUP_PERCENT   optional, percent added (default 5, set Dec 17)
 //   PRICE_MULTIPLIER optional alternative, e.g. 1.15. Defaults to 1.
-// Defaults: ₦240 to ¥1 plus 5%.
+// Defaults: ₦240 to ¥1 plus 5%. TMAPI accepts JPEG base64 up to 100KB (about 136000 chars).
 const BASE = process.env.TMAPI_BASE_URL || 'https://api.tmapi.top';
 
 module.exports = async (req, res) => {
@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const img = body && typeof body.image === 'string' ? body.image.replace(/^data:image\/\w+;base64,/, '') : '';
-  if (!img || img.length > 140000 || !/^[A-Za-z0-9+/=]+$/.test(img)) { res.status(400).json({ error: 'bad image' }); return; }
+  if (!img || img.length > 136000 || !/^[A-Za-z0-9+/=]+$/.test(img)) { res.status(400).json({ error: 'bad image' }); return; }
   const headers = { apikey: key, 'Content-Type': 'application/json' };
   try {
     const c = await fetch(BASE + '/1688/tools/image/convert_url', {
