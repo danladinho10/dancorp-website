@@ -347,14 +347,17 @@ footer{background:var(--char);color:var(--cmute);padding:clamp(48px,7vw,80px) 0 
 footer .word{font:600 clamp(64px,15vw,210px)/.85 var(--serif);color:#efebe7;letter-spacing:-.03em;margin-bottom:clamp(28px,4vw,48px)}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;border-top:1px solid var(--crule);padding-top:22px}
 
-/* Dancorp Agent teaser */
-.agent{padding:0;border-top:0;border-bottom:1px solid var(--rule)}
-.agent .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px clamp(18px,4vw,48px)}
-.agent .pill{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--acx);background:var(--ac);border-radius:999px;padding:5px 10px}
-.agent p{margin:0;font-weight:600;font-size:clamp(16px,1.6vw,19px);color:var(--ink)}
 /* announcement bar */
 .ann{background:var(--char,#191713);color:#f3efea;font:600 13px var(--sans);letter-spacing:.02em;text-align:center;padding:9px 16px}
 .ann a{color:inherit;text-underline-offset:3px}
+.ann{position:relative;overflow:hidden}
+.ann-track{position:relative;height:1.4em}
+.ann-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(100%);transition:opacity .5s,transform .5s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann-slide.is-on{opacity:1;transform:none}
+.ann-slide.is-out{opacity:0;transform:translateY(-100%)}
+.ann-pill{font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--ac);color:#fff;border-radius:999px;padding:3px 8px}
+@media(max-width:520px){.ann{font-size:12px}.ann-track{height:2.8em}.ann-slide{white-space:normal;text-align:center;flex-wrap:wrap;gap:4px 8px}}
+@media(prefers-reduced-motion:reduce){.ann-slide{transition:none}}
 /* full-bleed photo hero */
 .hero{position:relative;display:block;min-height:clamp(600px,86vh,860px);background:#0d0d0d;color:#fff;border-bottom:0;overflow:hidden}
 .hbg{position:absolute;top:0;right:0;bottom:0;width:64%;margin:0}
@@ -421,7 +424,10 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
 </head>
 <body>
 
-<div class="ann">Express air from China to Lagos in under 48 hours. <a href="#pq">Get a price from a photo</a></div>
+<div class="ann" aria-label="Announcements"><div class="ann-track">
+ <div class="ann-slide is-on">Express air from China to Lagos in under 48 hours. <a href="#pq">Get a price from a photo</a></div>
+ <div class="ann-slide"><span class="ann-pill">Coming soon</span>Dancorp Agent is coming soon.</div>
+</div></div>
 <header>
  <div class="w">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><b>Dancorp <span>Global Cycle Network</span></b></a>
@@ -451,9 +457,6 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 3
   <li><b>27,000+</b><span>Kg of cargo shipped in 2026</span></li>
   <li><b>¥1.35M+</b><span>Worth of goods sourced since 2025</span></li>
  </ul>
-</section>
-<section class="agent" aria-label="Dancorp Agent">
- <div class="w"><span class="pill">Coming soon</span><p>Dancorp Agent is coming soon.</p></div>
 </section>
 
 <section class="flow" aria-label="How an order moves">
@@ -887,5 +890,6 @@ go.addEventListener('click',async()=>{if(!b64)return;go.disabled=true;msg.textCo
  finally{go.disabled=false}});
 })();
 </script>
+<script>(function(){var sl=document.querySelectorAll('.ann-slide');if(sl.length<2)return;var i=0;setInterval(function(){var c=sl[i];c.classList.remove('is-on');c.classList.add('is-out');i=(i+1)%sl.length;var n=sl[i];n.classList.remove('is-out');n.style.transition='none';n.style.transform='translateY(100%)';void n.offsetWidth;n.style.transition='';n.style.transform='';n.classList.add('is-on');setTimeout(function(){c.classList.remove('is-out')},600)},4000)})();</script>
 </body>
 </html>
