@@ -19,15 +19,15 @@ module.exports = async (req, res) => {
   try {
     const c = await fetch(BASE + '/1688/tools/image/convert_url', {
       method: 'POST', headers,
-      body: JSON.stringify({ img_base64: img, search_api_endpoint: '/global/search/image' })
+      body: JSON.stringify({ img_base64: img, search_api_endpoint: '/search/image' })
     });
     const cj = await c.json();
     const url = cj && cj.data && cj.data.image_url;
-    if (!url) { console.error('tmapi convert', c.status, cj && cj.code, cj && cj.msg); res.status(502).json({ error: 'convert failed' }); return; }
-    const q = new URLSearchParams({ img_url: url, page: '1', page_size: '12', language: 'en', sort: 'default' });
-    const s = await fetch(BASE + '/1688/global/search/image?' + q, { headers: { apikey: key } });
+    if (!url) { console.error('tmapi convert', c.status, cj && cj.code, cj && (cj.msg || cj.message)); res.status(502).json({ error: 'convert failed' }); return; }
+    const q = new URLSearchParams({ img_url: url, page: '1', page_size: '12', sort: 'default' });
+    const s = await fetch(BASE + '/1688/search/image?' + q, { headers: { apikey: key } });
     const sj = await s.json();
-    if (!sj || sj.code !== 200) console.error('tmapi search', s.status, sj && sj.code, sj && sj.msg);
+    if (!sj || sj.code !== 200) console.error('tmapi search', s.status, sj && sj.code, sj && (sj.msg || sj.message));
     const items = (sj && sj.data && sj.data.items) || [];
     const rate = parseFloat(process.env.NGN_PER_CNY || '240');
     const mp = parseFloat(process.env.MARKUP_PERCENT || '5');
@@ -35,11 +35,11 @@ module.exports = async (req, res) => {
     const priced = rate > 0;
     const out = items.slice(0, 6).map(it => {
       const pi = it.price_info || {};
-      const cny = parseFloat(pi.wholesale_price || it.price || pi.origin_price || '');
+      const cny = parseFloat(it.price || pi.sale_price || pi.wholesale_price || pi.origin_price || '');
       let ngn = null;
       if (priced && cny > 0) ngn = Math.ceil((cny * rate * mult) / 100) * 100;
       // Only safe fields go to the browser: no yuan price, no rate, no supplier or 1688 link.
-      return { title: String(it.title || '').slice(0, 140), img: String(it.img || ''), moq: it.quantity_begin || null, ngn };
+      return { title: String(it.title || '').slice(0, 140), img: String(it.img || ''), moq: it.moq || it.quantity_begin || null, ngn };
     }).filter(x => x.title && /^https:\/\//.test(x.img));
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ priced, items: out });
