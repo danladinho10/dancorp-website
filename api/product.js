@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
   for (const o of (d.product_props || [])) {
     for (const [k, v] of Object.entries(o || {})) {
       const kk = clean(k, 40), vv = clean(v, 120);
-      if (kk && vv && !/brand|origin|place|产地|品牌|货号|item\s*(no|number)|supplier|factory|shop/i.test(kk)) props.push([kk, vv]);
+      if (kk && vv && !/brand|origin|place|产地|品牌|货号|code|item\s*(no|number)|model\s*(no|number)|article|supplier|factory|shop|source/i.test(kk)) props.push([kk, vv]);
     }
   }
   const sku = (d.skus || []).find(s => s.package_info && s.package_info.weight > 0);
