@@ -10,7 +10,7 @@ Nothing below was invented. Each item is left out of the site or written without
 - App and automation pricing.
 
 ## Operations
-- Confirm: "we ship goods clients bought themselves through our Guangzhou warehouse".
+- Confirm you ship goods clients bought themselves (the site now says only "message us before your supplier ships").
 - Delivery outside Lagos: which cities, and how.
 - Cold rooms: location, capacity, temperature ranges.
 - US vehicles: usual timeline and ports.

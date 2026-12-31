@@ -44,7 +44,7 @@ export const CALCS = {
 </div>`,
   calcEta: `<div class="calc" data-eta>
  <h3>When will it arrive?</h3>
- <p class="sub">Pick the day your goods leave our Guangzhou warehouse.</p>
+ <p class="sub">Pick the day your goods leave China.</p>
  <div class="bars"></div>
  <div class="est"><label>Leaves China on<input type="date"></label><ul aria-live="polite"></ul></div>
 </div>`,
@@ -58,7 +58,7 @@ export const GUIDES = [
   slug: 'buy-from-1688-in-nigeria', group: 'Buying from China', nav: 'Buy from 1688 in Nigeria',
   h1: 'How to buy from 1688 in Nigeria',
   title: 'How to buy from 1688 in Nigeria (and ship to Lagos) | Dancorp',
-  desc: 'Why 1688 is cheaper than Alibaba, why most Nigerian buyers use an agent, and how Dancorp buys on 1688, pays in yuan and ships to Lagos with one naira quote.',
+  desc: 'Why 1688 is cheaper than Alibaba, why most Nigerian buyers use an agent, and how Dancorp buys on 1688 and ships to Lagos with one naira quote.',
   card: 'Why 1688 prices are lower, why you usually need an agent, and how an order reaches Lagos.',
   service: 'sourcing', wa: 'Hello Dancorp, I want to buy from 1688. Product link:',
   related: ['alibaba-vs-1688-nigeria', 'pay-chinese-suppliers-from-nigeria', 'china-to-lagos-air-cargo-cost', 'find-products-by-photo'],
@@ -74,11 +74,11 @@ export const GUIDES = [
 <h2>How Dancorp buys on 1688 for you</h2>
 <ol>
  <li><strong>Send the link or a photo.</strong> Share the 1688 product link, or a photo if you only have one.</li>
- <li><strong>We check the supplier.</strong> We compare sellers, check the listing details and ask the supplier the questions that matter, in Mandarin.</li>
- <li><strong>You get one quote in naira.</strong> You approve and pay Dancorp; we pay the supplier in yuan.</li>
- <li><strong>The supplier delivers to our Guangzhou warehouse.</strong> We match the tracking number to your order and consolidate it with your other items.</li>
+ <li><strong>We check the supplier.</strong> We compare sellers, check the listing details and ask the supplier the questions that matter.</li>
+ <li><strong>You get one quote in naira.</strong> You approve and pay Dancorp in naira; we handle the supplier.</li>
+ <li><strong>Your goods are prepared for shipping.</strong> Items from different suppliers can travel together.</li>
  <li><strong>We ship to Lagos.</strong> Express air in under 48 hours, standard air in about 7 days, or sea freight in about 2 months.</li>
- <li><strong>You receive and pay freight.</strong> Cartons are weighed per client in Lagos and freight is billed after they land.</li>
+ <li><strong>You receive and pay freight.</strong> Freight is billed after your goods land in Lagos.</li>
 </ol>
 <h2>Tips before you order from 1688</h2>
 <ul>
@@ -91,7 +91,7 @@ export const GUIDES = [
   faq: [
     ['Can I pay a 1688 supplier from Nigeria?', '1688 suppliers are usually paid in yuan through Alipay. Dancorp pays the supplier for you after you pay us in naira.'],
     ['Is 1688 cheaper than Alibaba?', 'Often, because 1688 is built for buyers inside China. Alibaba.com is built for foreign buyers and its prices usually reflect that.'],
-    ['Do 1688 sellers ship to Nigeria?', 'Most only deliver inside China. Goods go to a warehouse in China first, such as ours in Guangzhou, and then ship to Lagos.'],
+    ['Do 1688 sellers ship to Nigeria?', 'Most only deliver inside China. An agent such as Dancorp receives them in China and ships them to Lagos.'],
   ],
   sources: ['dhl'],
 },
@@ -117,7 +117,7 @@ export const GUIDES = [
 <h2>When Alibaba.com makes sense</h2>
 <p>Alibaba.com is in English and many suppliers are used to exporting. It suits buyers who want to deal with a factory directly and can manage payment and shipping themselves. DHL notes that Alibaba's Trade Assurance only protects you when you pay through the platform.</p>
 <h2>When 1688 makes sense</h2>
-<p>1688 is where Chinese traders buy, so prices are often lower and there is more choice in small quantities. The catch is that it is in Chinese, paid in yuan through Alipay, and sellers usually deliver only inside China. That is where an agent like Dancorp comes in: we buy, pay, receive the goods at our Guangzhou warehouse and ship them to you. See <a href="/guides/buy-from-1688-in-nigeria">how buying from 1688 works</a>.</p>
+<p>1688 is where Chinese traders buy, so prices are often lower and there is more choice in small quantities. The catch is that it is in Chinese, paid in yuan through Alipay, and sellers usually deliver only inside China. That is where an agent like Dancorp comes in: we buy, pay and ship the goods to you. See <a href="/guides/buy-from-1688-in-nigeria">how buying from 1688 works</a>.</p>
 <h2>When AliExpress makes sense</h2>
 <p>AliExpress is for single items and testing demand. Unit prices are higher, so it rarely makes sense for stock you plan to resell.</p>
 <h2>A practical rule</h2>
@@ -141,7 +141,7 @@ export const GUIDES = [
   service: 'sourcing', wa: 'Hello Dancorp, I want to buy from Taobao. Product link:',
   related: ['buy-from-1688-in-nigeria', 'consolidated-shipping-china-nigeria', 'pay-chinese-suppliers-from-nigeria'],
   body: `
-<p>1688 is not the only Chinese marketplace worth knowing. Taobao, Tmall, Xianyu and Pinduoduo each have their strengths, and we buy on all of them.</p>
+<p>1688 is not the only Chinese marketplace worth knowing. Taobao, Tmall, Xianyu and Pinduoduo each have their strengths.</p>
 <h2>Which platform for what</h2>
 <ul>
  <li><strong>Taobao</strong> is China's biggest consumer marketplace. It is good for single items, fashion, accessories and products you cannot find on 1688.</li>
@@ -154,14 +154,14 @@ export const GUIDES = [
 <h2>How we handle it</h2>
 <ol>
  <li>Send us the product links, from one platform or several.</li>
- <li>We check the sellers and confirm sizes, colours and stock in Mandarin.</li>
+ <li>We check the sellers and confirm sizes, colours and stock.</li>
  <li>You get one quote in naira and pay Dancorp. We pay each seller.</li>
- <li>All your items arrive at our Guangzhou warehouse and are packed into one shipment.</li>
+ <li>All your items can travel to Lagos in one shipment.</li>
  <li>We ship to Lagos by express air, standard air or sea, and bill freight after the goods land.</li>
 </ol>
 <div class="callout"><p>Buying from several shops at once is where <a href="/guides/consolidated-shipping-china-nigeria">consolidation</a> saves money: one shipment instead of many small parcels.</p></div>`,
   faq: [
-    ['Can I mix Taobao and 1688 items in one shipment?', 'Yes. Everything arrives at our Guangzhou warehouse and ships together.'],
+    ['Can I mix Taobao and 1688 items in one shipment?', 'Yes. They can ship together.'],
     ['Are Tmall products genuine?', 'Tmall stores are run by brands and authorised sellers, which is why buyers use it for branded goods. We still check the listing before buying.'],
   ],
 },
@@ -189,10 +189,9 @@ export const GUIDES = [
  <li><strong>Are you a registered business?</strong> Ask for the CAC registration number and check it. Dancorp's is BN 8750856.</li>
  <li><strong>Who will I deal with?</strong> You should have one point of contact who can answer for the whole order.</li>
  <li><strong>How is your fee shown?</strong> Ask whether you are getting one all-in product price or a product price plus a service fee.</li>
- <li><strong>When do I pay for freight?</strong> At Dancorp, freight is billed after your goods land and are weighed.</li>
+ <li><strong>When do I pay for freight?</strong> At Dancorp, freight is billed after your goods arrive.</li>
  <li><strong>What happens if goods arrive damaged or wrong?</strong> Ask how they check goods before shipping and what they do when a supplier gets it wrong.</li>
- <li><strong>Where is your warehouse in China?</strong> Ours is in Guangzhou.</li>
-</ol>
+ </ol>
 <h2>Warning signs</h2>
 <ul>
  <li>Prices far below everyone else, with pressure to pay quickly</li>
@@ -202,7 +201,7 @@ export const GUIDES = [
 </ul>`,
   faq: [
     ['Is Dancorp a registered company?', 'Yes. Dancorp Global Cycle Network is registered with the Corporate Affairs Commission as BN 8750856, since 27 August 2025, with headquarters in Lagos.'],
-    ['Do you speak Chinese?', 'Yes. We work in Mandarin and speak to suppliers directly.'],
+    ['Do you speak Chinese?', 'Yes. We speak to suppliers directly.'],
   ],
 },
 {
@@ -255,7 +254,7 @@ export const GUIDES = [
  <li>Carton size and weight, so the shipping cost is not a surprise</li>
  <li>Any branding or packaging changes you asked for</li>
 </ul>
-<h2>What we check when goods arrive at our warehouse</h2>
+<h2>What we check before goods ship</h2>
 <ul>
  <li>That the quantity matches the order</li>
  <li>That the goods match what was agreed, with no obvious damage</li>
@@ -269,7 +268,7 @@ export const GUIDES = [
 </ul>`,
   faq: [
     ['Can I see photos before my goods ship?', 'Ask us when you order, and tell us what you want photographed.'],
-    ['What if a supplier sends the wrong goods?', 'Because goods arrive at our warehouse in China first, we can raise the problem with the supplier before anything is shipped.'],
+    ['What if a supplier sends the wrong goods?', 'Because we check goods before they leave China, we can raise the problem with the supplier before anything is shipped.'],
   ],
 },
 {
@@ -285,7 +284,7 @@ export const GUIDES = [
 <h2>Start with what sells</h2>
 <p>Pick a few products you already know your customers want. Buy a small quantity of each, see what sells, then reorder more of the winners.</p>
 <h2>Mix suppliers in one shipment</h2>
-<p>Buying ten products from ten different shops on 1688 or Taobao is normal. Each supplier sends to our Guangzhou warehouse, and everything ships to Lagos together. That is called <a href="/guides/consolidated-shipping-china-nigeria">consolidation</a>, and it is what makes small orders affordable.</p>
+<p>Buying ten products from ten different shops on 1688 or Taobao is normal. Everything can ship to Lagos together. That is called <a href="/guides/consolidated-shipping-china-nigeria">consolidation</a>, and it is what makes small orders affordable.</p>
 <h2>Choose the right shipping</h2>
 <ul>
  <li><strong>Express air</strong>, under 48 hours, for samples and urgent restocks.</li>
@@ -365,12 +364,12 @@ ${CALCS.calcVol}
  <li>Send heavy, bulky or non-urgent goods by <a href="/guides/china-to-nigeria-sea-freight">sea</a>.</li>
 </ul>
 <h2>How Dancorp bills air cargo</h2>
-<p>Your cartons are weighed per client when they land in Lagos, and freight is billed after arrival. You do not pay freight before your goods arrive.</p>
+<p>Freight is billed after arrival. You do not pay freight before your goods arrive.</p>
 <div class="callout"><p>For today's rate, send us your carton sizes and weights on <a href="${wa('Hello Dancorp, I need an air cargo quote from China to Lagos. Carton sizes and weights:')}" target="_blank" rel="noopener">WhatsApp</a>.</p></div>`,
   faq: [
     ['What is the price per kg from China to Lagos?', 'Rates change often with fuel, season and airline space, so we quote the current rate for your shipment. Send your carton sizes and weights for a quote in naira.'],
     ['Why am I charged more than the weight of my goods?', 'Because your cartons are light for their size. Airlines charge the higher of actual weight and volume weight.'],
-    ['When do I pay?', 'After your goods land in Lagos and are weighed.'],
+    ['When do I pay?', 'After your goods land in Lagos.'],
   ],
   sources: ['dhl'],
 },
@@ -383,7 +382,7 @@ ${CALCS.calcVol}
   service: 'cargo', wa: 'Hello Dancorp, I need a sea freight quote from China to Lagos. Carton sizes:',
   related: ['china-to-lagos-air-cargo-cost', 'china-to-nigeria-shipping-time', 'buy-machinery-from-china-nigeria', 'landed-cost-china-to-nigeria'],
   body: `
-<p>Sea freight is the cheapest way to move large or heavy orders from China to Nigeria. It takes longer, about 2 months from our Guangzhou warehouse to Lagos, so it suits stock you can plan ahead for.</p>
+<p>Sea freight is the cheapest way to move large or heavy orders from China to Nigeria. It takes longer, about 2 months from China to Lagos, so it suits stock you can plan ahead for.</p>
 <h2>How sea freight is priced</h2>
 <p>Shared sea freight is priced by volume, in <strong>cubic metres (CBM)</strong>. To find the CBM of a carton, multiply length × width × height in metres. A carton of 60 × 40 × 40 cm is 0.096 CBM, so ten of them make 0.96 CBM.</p>
 ${CALCS.calcCbm}
@@ -398,12 +397,12 @@ ${CALCS.calcCbm}
 <p>As a rough guide, once your goods would fill most of a 20ft container, a full container can work out cheaper than paying per CBM. We compare both for you.</p>
 <h2>What to plan for</h2>
 <ul>
- <li><strong>Time.</strong> About 2 months door to door from our warehouse. Port congestion and holidays can add delays.</li>
+ <li><strong>Time.</strong> About 2 months from China to Lagos. Port congestion and holidays can add delays.</li>
  <li><strong>Packing.</strong> Cartons travel a long way and are handled many times. Strong cartons and good packing matter.</li>
  <li><strong>Paperwork.</strong> Formal imports need a Form M and, for regulated products, SONCAP certificates. See <a href="/guides/import-from-china-to-nigeria">how importing works</a>.</li>
 </ul>`,
   faq: [
-    ['How long does sea freight from China to Lagos take?', 'About 2 months from our Guangzhou warehouse to Lagos.'],
+    ['How long does sea freight from China to Lagos take?', 'About 2 months.'],
     ['What is CBM?', 'A cubic metre: a space 1 metre long, 1 metre wide and 1 metre high. Shared sea freight is priced per CBM.'],
     ['Is there a minimum for sea freight?', 'Ask us for your shipment. For very small volumes, standard air can be the better choice.'],
   ],
@@ -432,12 +431,12 @@ ${CALCS.calcCbm}
 <p>Like other air cargo, express is charged on chargeable weight, the higher of actual and volume weight. Express couriers often use a smaller volume divisor, 5,000 instead of 6,000, which makes bulky parcels cost more. See the <a href="/guides/china-to-lagos-air-cargo-cost">air cargo cost guide</a> for a calculator.</p>
 <h2>Getting it there on time</h2>
 <ul>
- <li>Make sure your supplier delivers to our Guangzhou warehouse quickly. The 48 hours start from there.</li>
+ <li>Make sure your supplier ships quickly. The 48 hours start once goods leave China.</li>
  <li>Tell us what is in the parcel. Batteries, liquids and powders can need special handling.</li>
  <li>Plan around Chinese public holidays, when suppliers and warehouses slow down.</li>
 </ul>`,
   faq: [
-    ['How fast is express from China to Lagos?', 'Under 48 hours from our Guangzhou warehouse.'],
+    ['How fast is express from China to Lagos?', 'Under 48 hours once goods leave China.'],
     ['Can I send a single sample by express?', 'Yes. Express is often used for samples.'],
   ],
 },
@@ -450,9 +449,9 @@ ${CALCS.calcCbm}
   service: 'cargo', wa: 'Hello Dancorp, how long would my shipment take to Lagos?',
   related: ['express-shipping-china-to-nigeria', 'china-to-nigeria-sea-freight', 'chinese-new-year-shipping-nigeria', 'guangzhou-to-lagos-cargo'],
   body: `
-<p>How long your goods take depends on the shipping mode, and on how long they take to reach our warehouse in China first.</p>
+<p>How long your goods take depends on the shipping mode, and on how long the supplier takes to get them ready.</p>
 <div class="tblw"><table class="tbl">
-<thead><tr><th>Mode</th><th>Guangzhou warehouse to Lagos</th></tr></thead>
+<thead><tr><th>Mode</th><th>China to Lagos</th></tr></thead>
 <tbody>
 <tr><td>Express air</td><td>Under 48 hours</td></tr>
 <tr><td>Standard air</td><td>About 7 days</td></tr>
@@ -460,11 +459,11 @@ ${CALCS.calcCbm}
 </tbody></table></div>
 ${CALCS.calcEta}
 <h2>Add the time before shipping</h2>
-<p>The times above start when goods leave our Guangzhou warehouse. Before that:</p>
+<p>The times above start when goods leave China. Before that:</p>
 <ul>
  <li><strong>The supplier prepares the order.</strong> Items in stock can ship in a day or two. Made-to-order goods can take weeks.</li>
- <li><strong>Delivery to our warehouse.</strong> Usually a few days inside China.</li>
- <li><strong>Consolidation.</strong> If several suppliers are involved, we wait until everything has arrived, unless you ask us to ship in parts.</li>
+ <li><strong>Delivery inside China.</strong> Usually a few days.</li>
+ <li><strong>Several suppliers.</strong> We ship once everything is ready, unless you ask us to ship in parts.</li>
 </ul>
 <h2>What causes delays</h2>
 <ul>
@@ -474,28 +473,25 @@ ${CALCS.calcEta}
  <li><strong>Missing paperwork</strong> for regulated goods.</li>
 </ul>`,
   faq: [
-    ['What is the fastest way to ship from China to Nigeria?', 'Express air, which takes under 48 hours from our Guangzhou warehouse to Lagos.'],
-    ['Why is my order taking longer than the shipping time?', 'The shipping time starts at our warehouse. Supplier preparation and delivery inside China come first.'],
+    ['What is the fastest way to ship from China to Nigeria?', 'Express air, which takes under 48 hours from China to Lagos.'],
+    ['Why is my order taking longer than the shipping time?', 'The shipping time starts when goods leave China. Supplier preparation and delivery inside China come first.'],
   ],
 },
 {
   slug: 'consolidated-shipping-china-nigeria', group: 'Shipping and cost', nav: 'Consolidated shipping',
   h1: 'Consolidated shipping: many suppliers, one shipment to Lagos',
   title: 'Consolidated shipping from China to Nigeria | Dancorp',
-  desc: 'How consolidation works: your orders from many Chinese suppliers are received at our Guangzhou warehouse, packed together and shipped to Lagos as one shipment.',
+  desc: 'How consolidation works: your orders from many Chinese suppliers are packed together and shipped to Lagos as one shipment.',
   card: 'How orders from many suppliers are received, packed together and shipped as one.',
   service: 'cargo', wa: 'Hello Dancorp, I want to consolidate orders from several suppliers.',
   related: ['guangzhou-to-lagos-cargo', 'small-business-importing-china-nigeria', 'china-to-lagos-air-cargo-cost'],
   body: `
 <p>Consolidation means collecting goods from several suppliers in one place and shipping them together. It is the main reason small orders from China can be affordable.</p>
-<h2>How it works at Dancorp</h2>
+<h2>What it means for you</h2>
 <ol>
  <li>You buy from several suppliers, or we buy for you.</li>
- <li>Each supplier delivers to our <strong>Guangzhou consolidation warehouse</strong>.</li>
- <li>We match each tracking number to your order, so nothing gets lost.</li>
- <li>When everything has arrived, your goods are packed into one shipment.</li>
- <li>The shipment travels to Lagos by express air, standard air or sea.</li>
- <li>In Lagos, cartons are weighed per client, freight is billed, and your goods go out for delivery.</li>
+ <li>Your goods travel to Lagos together by express air, standard air or sea.</li>
+ <li>You pay freight once, after your goods arrive, and we deliver to your door.</li>
 </ol>
 <h2>Why it saves money</h2>
 <ul>
@@ -510,39 +506,35 @@ ${CALCS.calcEta}
  <li>If one supplier is late, you can ship what has arrived and send the rest later.</li>
 </ul>`,
   faq: [
-    ['Can goods I bought myself be consolidated?', 'Yes. Have your suppliers deliver to our Guangzhou warehouse and send us the tracking numbers.'],
-    ['How is freight split when goods are shared?', 'Each client\u2019s cartons are weighed separately on arrival in Lagos, and each client is billed for their own goods.'],
+    ['Can goods I bought myself be consolidated?', 'Yes. Message us before your suppliers ship and we tell you what to do.'],
+    ['How is freight split when goods are shared?', 'Each client is billed for their own goods only.'],
   ],
 },
 {
   slug: 'guangzhou-to-lagos-cargo', group: 'Shipping and cost', nav: 'Guangzhou to Lagos cargo',
-  h1: 'Guangzhou to Lagos cargo: how our route works',
+  h1: 'Guangzhou to Lagos cargo by air and sea',
   title: 'Guangzhou to Lagos cargo by air and sea | Dancorp',
-  desc: 'How cargo moves from Dancorp\u2019s Guangzhou warehouse to Lagos: receiving, tracking numbers, consolidation, air or sea, per-client weighing and door delivery.',
-  card: 'Why Guangzhou, how goods are received and tracked, and what happens when they land.',
+  desc: 'Shipping cargo from Guangzhou to Lagos: why Guangzhou matters for Nigerian importers, air and sea options, transit times and what to do before your supplier ships.',
+  card: 'Why Guangzhou matters, air and sea options, and what to do before your supplier ships.',
   service: 'cargo', wa: 'Hello Dancorp, I want to ship from Guangzhou to Lagos.',
   related: ['consolidated-shipping-china-nigeria', 'china-to-nigeria-shipping-time', 'china-to-lagos-air-cargo-cost'],
   body: `
-<p>Guangzhou, in southern China, is one of the country's biggest trading and manufacturing centres, and it is where our consolidation warehouse is. Most of our cargo to Nigeria starts there.</p>
-<h2>The route, step by step</h2>
-<ol>
- <li><strong>Receiving.</strong> Suppliers across China deliver to our Guangzhou warehouse.</li>
- <li><strong>Tracking.</strong> Each parcel's tracking number is matched to your order.</li>
- <li><strong>Consolidation.</strong> Your goods are packed together into one shipment.</li>
- <li><strong>Shipping.</strong> Express air in under 48 hours, standard air in about 7 days, or sea in about 2 months.</li>
- <li><strong>Arrival.</strong> In Lagos, cartons are weighed per client and freight is billed.</li>
- <li><strong>Delivery.</strong> Goods go out for delivery to your door in Lagos.</li>
-</ol>
+<p>Guangzhou, in southern China, is one of the country's biggest trading and manufacturing centres, and a common starting point for cargo to Nigeria.</p>
+<h2>Your options to Lagos</h2>
+<ul>
+ <li><strong>Express air:</strong> under 48 hours.</li>
+ <li><strong>Standard air:</strong> about 7 days.</li>
+ <li><strong>Sea freight:</strong> about 2 months.</li>
+</ul>
 <h2>Why Guangzhou</h2>
 <ul>
- <li>Many suppliers in electronics, clothing, gifts and household goods are in or near Guangzhou, so goods reach us quickly.</li>
+ <li>Many suppliers in electronics, clothing, gifts and household goods are in or near Guangzhou.</li>
  <li>It has a major international airport and nearby seaports, which gives more flight and sailing options.</li>
 </ul>
 <h2>Before your suppliers ship</h2>
-<p>Message us before your supplier sends goods. We give you the warehouse details and tell you how to label the parcels so we can match them to you.</p>`,
+<p>Message us before your supplier sends goods, and we tell you what to do next.</p>`,
   faq: [
     ['What is the airport code for Guangzhou?', 'CAN, for Guangzhou Baiyun International Airport. Lagos is LOS, for Murtala Muhammed International Airport.'],
-    ['Can I visit the warehouse?', 'Ask us on WhatsApp before you travel.'],
   ],
 },
 {
@@ -561,7 +553,7 @@ ${CALCS.calcEta}
 <ul>
  <li><strong>Early to mid-January:</strong> place orders and pay deposits so suppliers reserve production.</li>
  <li><strong>About three weeks before goods are ready:</strong> book freight.</li>
- <li><strong>Late January:</strong> make sure goods are on their way to our Guangzhou warehouse.</li>
+ <li><strong>Late January:</strong> make sure goods have left the factory.</li>
  <li><strong>Early February:</strong> expect suppliers and transport inside China to stop.</li>
 </ul>
 <h2>If you are running late</h2>
@@ -572,7 +564,7 @@ ${CALCS.calcEta}
 </ul>`,
   faq: [
     ['When is Chinese New Year 2027?', 'In early February. DHL gives the official holiday as 5 to 13 February 2027.'],
-    ['Will my goods still move during the holiday?', 'Very little moves inside China during the holiday. Goods already at our warehouse or in transit are less affected than goods still at the factory.'],
+    ['Will my goods still move during the holiday?', 'Very little moves inside China during the holiday. Goods already in transit are less affected than goods still at the factory.'],
   ],
   sources: ['dhl'],
 },
@@ -593,7 +585,7 @@ ${CALCS.calcEta}
 <h3>2. Cross-border payment platforms</h3>
 <p>Some platforms let businesses pay Chinese suppliers, and some are linked to 1688. Check their fees, exchange rates and which suppliers accept them.</p>
 <h3>3. Pay in naira, and let us pay in yuan</h3>
-<p>With Dancorp, you approve a quote in naira and pay us. We pay the supplier directly in yuan or their own currency, using channels such as Alipay and XTransfer. You never handle the foreign payment, and the supplier is paid by someone who can check the order before money leaves.</p>
+<p>With Dancorp, you approve a quote in naira and pay us. We pay the supplier for you. You never handle the foreign payment, and the supplier is paid by someone who can check the order before money leaves.</p>
 <h2>Protect yourself</h2>
 <ul>
  <li>Never pay a personal account you cannot verify, especially after a "change of bank details" message.</li>
@@ -630,7 +622,7 @@ ${CALCS.calcEta}
 <h2>6. Duties, taxes and clearing</h2>
 <p>Duties depend on the product's tariff code and value. DHL reports that since 8 September 2025, express consignments worth US$300 or less enter duty and tax free, up to four times per person per year. Larger shipments pay duty, VAT and other levies. Work out the <a href="/guides/landed-cost-china-to-nigeria">landed cost</a> before you set your selling price.</p>
 <h2>7. Delivery</h2>
-<p>With Dancorp, cartons are weighed per client in Lagos, freight is billed after arrival, and goods go out for delivery to your door.</p>
+<p>With Dancorp, freight is billed after arrival, and goods go out for delivery to your door.</p>
 <div class="callout"><p>This guide is general information, not legal advice. Rules and rates change; ask us, your bank or a licensed customs agent about your shipment.</p></div>`,
   faq: [
     ['Do I need a Form M for every import?', 'Form M is required for imports into Nigeria through the formal banking and port system, registered when the order is placed. Small express parcels follow simpler rules. Ask us which applies to your order.'],
@@ -671,7 +663,7 @@ ${CALCS.calcEta}
 </ul>
 <p>Then add your margin, and check the selling price against what customers pay today.</p>
 <h2>Where Dancorp helps</h2>
-<p>We quote products in naira and bill freight after your goods are weighed in Lagos, so the two largest parts of your landed cost are clear. For machinery and vehicles, we prepare full landed-cost estimates including Nigerian duties and levies.</p>`,
+<p>We quote products in naira and bill freight after your goods arrive in Lagos, so the two largest parts of your landed cost are clear. For machinery and vehicles, we prepare full landed-cost estimates including Nigerian duties and levies.</p>`,
   faq: [
     ['Why is my landed cost so much higher than the factory price?', 'Freight on bulky goods, duties and exchange rates often add more than buyers expect. Work out the landed cost per unit before you order.'],
     ['Can Dancorp give me a landed-cost estimate?', 'Yes. Send the product, quantity and shipping mode.'],

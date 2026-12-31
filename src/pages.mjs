@@ -7,25 +7,25 @@ const quoteBox = (svc, wa) => `<div class="box"><h2>Get a quote</h2><p>Tell us w
 const serviceSchema = (s, desc) => ({ '@type': 'Service', name: s.n, serviceType: s.short, description: desc, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'Country', name: 'Nigeria' }, url: SITE + '/services/' + s.slug });
 
 export const HOME_FAQ = [
-  ['Can Dancorp buy from 1688 or Taobao for me?', 'Yes. Send us the product link or a photo. We check the supplier, negotiate in Mandarin, pay them in yuan and ship the goods to Lagos. You get one quote in naira.'],
-  ['How long does shipping from China to Lagos take?', 'Express air arrives in under 48 hours, standard air in about 7 days, and sea freight in about 2 months, counted from our Guangzhou warehouse.'],
-  ['When do I pay for freight?', 'Your goods are weighed when they land in Lagos and freight is billed after they arrive.'],
+  ['Can Dancorp buy from 1688 or Taobao for me?', 'Yes. Send us the product link or a photo. We find the supplier, buy the goods and ship them to Lagos. You get one quote in naira.'],
+  ['How long does shipping from China to Lagos take?', 'Express air arrives in under 48 hours, standard air in about 7 days, and sea freight in about 2 months.'],
+  ['When do I pay for freight?', 'Freight is billed after your goods arrive in Lagos.'],
   ['Do you only source from China?', 'No. We source from every country, across Africa, Europe, Asia and beyond. China is our main market and the source of most of our volume.'],
 ];
 
 export function home(guides) {
   const DIVS = [
     { s: SERVICES[0], i: '/assets/phfactory.jpg', a: 'Workers checking products on a factory floor', tag: 'Our flagship business', h: 'Factory prices, without the risk.', p: 'We find, buy and quality-check products from manufacturers and wholesalers worldwide, mainly in China, for Nigerian retailers. Send a product link or just a photo; we find the best supplier, negotiate, pay them in their own currency and manage the order to delivery.', l: ['Consumer electronics', 'Pro-audio equipment', 'Toys and plush goods', 'Gift packaging', 'Industrial machinery'] },
-    { s: SERVICES[1], i: '/assets/phcrew.jpg', a: 'Team member in a Dancorp polo checking a delivery list beside stacked cartons', tag: 'Cargo and freight logistics', h: 'From Guangzhou to your door.', p: 'We move goods from our consolidation warehouse in Guangzhou to Lagos by express air, standard air or sea. Small orders from many suppliers are packed together, weighed per client on arrival and delivered to your door.', l: ['Express air in under 48 hours', 'Standard air in about 7 days', 'Sea freight in about 2 months', 'Consolidation of many suppliers', 'Per-client weighing on arrival'] },
+    { s: SERVICES[1], i: '/assets/phcrew.jpg', a: 'Team member in a Dancorp polo checking a delivery list beside stacked cartons', tag: 'Cargo and freight logistics', h: 'From China to your door.', p: 'We ship goods from China to Lagos by express air, standard air or sea, and deliver them to your door. Small orders from many suppliers can travel together.', l: ['Express air in under 48 hours', 'Standard air in about 7 days', 'Sea freight in about 2 months', 'Small orders welcome', 'Door delivery in Lagos'] },
     { s: SERVICES[2], i: '/assets/phcode.jpg', a: 'Developer writing code on a monitor', tag: 'Dancorp Tech', h: 'Software for growing companies.', p: 'We build web apps, business tools and workflow automations, using the same skills that power our own platforms, such as the photo price search on this site.', l: ['Custom dashboards', 'Order and inventory systems', 'WhatsApp and Google Sheets automations', 'AI-assisted workflows', 'Security testing of existing apps'] },
     { s: SERVICES[3], i: '/assets/phcattle.jpg', a: 'Herder standing with white cattle in a green field', tag: 'Perishables and cold storage', h: 'Fresh imports, kept fresh.', p: 'We import fresh and agricultural produce, botanicals and flowers for retail and wholesale buyers in Lagos, and we also import livestock. Our own cold rooms keep every perishable at its right temperature.', l: ['Fresh and agricultural produce', 'Botanicals and flowers', 'Livestock', 'Cold rooms at the right temperature for each product'] },
     { s: SERVICES[4], i: '/assets/phcars.jpg', a: 'Rows of new cars lined up at a port for shipping', tag: 'Vehicles from the US, with VIN checks', h: 'Know the car before you ship it.', p: 'We ship vehicles from the US to Nigeria. Before you buy, our VIN check reviews the car\u2019s history and we work out its full landed cost from US auctions such as Copart, including buyer premiums and Nigerian import levies.', l: ['Vehicle shipping from the US', 'VIN history check before purchase', 'Landed-cost estimate with Nigerian levies'] },
   ];
-  const STEPS = [['Request', 'Send a product link or photo, the quantity and your target price.'], ['Source', 'We search suppliers worldwide, mainly Chinese platforms and trusted partners, for the best price and quality, then send a quote in naira.'], ['Confirm and pay', 'You approve and pay; we settle the supplier directly in yuan.'], ['Consolidate', 'Goods arrive at our Guangzhou warehouse, where tracking numbers are matched to your order.'], ['Ship', 'Cargo leaves by express air, standard air or sea, based on your budget and timeline.'], ['Deliver', 'On arrival in Lagos, cartons are weighed per client, freight is billed, and goods go out for delivery.']];
-  const WHY = [['Source prices', 'We buy directly from factories and wholesalers, so you pay close to what local buyers pay.'], ['No language or payment barrier', 'We work in Mandarin and settle suppliers in yuan, so you never deal with foreign payments.'], ['One partner, end to end', 'Sourcing, payment, shipping and delivery sit with one team and one point of contact.'], ['Flexible shipping', 'Express in under 48 hours, standard air in about 7 days, or sea freight for bulk at the lowest cost.'], ['Small orders welcome', 'Consolidation lets you mix items from many suppliers in one shipment.'], ['Pay freight on arrival', 'Freight is billed only after your goods land in Lagos.']];
-  const CAPS = [['China trade', '1688, Taobao, Tmall, Xianyu, Pinduoduo and WeChat sourcing, with working Mandarin.'], ['Logistics', 'Volume-based (CBM) freight costing, consolidation, shipment tracking and reconciliation.'], ['Software and automation', 'Full-stack development (NestJS, Next.js, PostgreSQL), AI-assisted app building, workflow automation and penetration testing.'], ['Cross-border payments', 'Yuan settlement via Alipay and XTransfer, FX sourcing, Form M and letters of credit.'], ['Cost modelling', 'Landed-cost models for goods, machinery and vehicles, including Nigerian duties and levies.'], ['Cold chain', 'Cold rooms and storage that keep fresh produce, flowers and other perishables at the right temperature for each product.'], ['Growth and operations', 'TikTok and Meta ads, WhatsApp Business systems, sales team design and staff procedures.']];
+  const STEPS = [['Request', 'Send a product link or photo, the quantity and your target price.'], ['Source', 'We find the best supplier for price and quality, then send a quote in naira.'], ['Confirm', 'You approve the quote and pay us in naira.'], ['Ship', 'Your goods leave by express air, standard air or sea, based on your budget and timeline.'], ['Deliver', 'Your goods arrive in Lagos and come to your door.']];
+  const WHY = [['Source prices', 'We buy directly from factories and wholesalers, so you pay close to what local buyers pay.'], ['No language or payment barrier', 'You deal with us in English and pay in naira. We handle the supplier.'], ['One partner, end to end', 'Sourcing, payment, shipping and delivery sit with one team and one point of contact.'], ['Flexible shipping', 'Express in under 48 hours, standard air in about 7 days, or sea freight for bulk at the lowest cost.'], ['Small orders welcome', 'You can mix items from many suppliers in one shipment.'], ['Pay freight on arrival', 'Freight is billed only after your goods land in Lagos.']];
+  const CAPS = [['China trade', 'Buying from Chinese marketplaces and factories on your behalf.'], ['Logistics', 'Air and sea freight to Lagos, with tracking from order to delivery.'], ['Software and automation', 'Web apps, workflow automation and security testing.'], ['Supplier payments', 'Paying overseas suppliers for you, so you only pay in naira.'], ['Cost modelling', 'Landed-cost models for goods, machinery and vehicles, including Nigerian duties and levies.'], ['Cold chain', 'Cold rooms and storage that keep fresh produce, flowers and other perishables at the right temperature for each product.']];
   const SECTORS = [['Gifts and toys', 'Plush toys, dolls, gift packaging and gift items'], ['Consumer electronics', 'Smartphones and accessories'], ['Pro audio', 'Speakers, amplifiers and event sound equipment'], ['Industrial equipment', 'Packaging and processing machinery'], ['Agriculture and perishables', 'Fresh and agricultural produce, botanicals and flowers, and livestock'], ['Automotive', 'Used-car buyers and dealers']];
-  const AHEAD = [['Wider reach', 'Market agents across Lagos Island trading hubs, plus online channels on WhatsApp and TikTok.'], ['Stronger trade rails', 'Finance (Form M and letters of credit) and direct supplier payment channels in China and Hong Kong.'], ['Supply-chain intelligence', 'Using pricing, demand and shipping data from our network to help African businesses buy smarter.']];
+  const AHEAD = [['Wider reach', 'Serving more buyers across Lagos and online.'], ['Trade finance', 'Helping larger buyers fund bigger orders from overseas.'], ['Supply-chain intelligence', 'Using pricing, demand and shipping data from our network to help African businesses buy smarter.']];
   const TILES = [['5', 'Business divisions'], ['6', 'Sourcing platforms we buy on'], ['3', 'Shipping options to Lagos'], ['48h', 'Fastest air delivery'], ['27,000+', 'Kg of cargo shipped in 2026'], ['¥1.35M+', 'Worth of goods sourced since 2025', '≈ ₦317M+ at ₦235 to ¥1']];
   const top = ['buy-from-1688-in-nigeria', 'china-to-lagos-air-cargo-cost', 'import-from-china-to-nigeria', 'china-to-nigeria-sea-freight', 'pay-chinese-suppliers-from-nigeria', 'china-to-nigeria-shipping-time'].map(s => guides.find(g => g.slug === s)).filter(Boolean);
 
@@ -68,8 +68,8 @@ export function home(guides) {
  <div class="w flowg">
   <div class="rv">
    <span class="lbl">How an order moves</span>
-   <h2 id="h-flow">Guangzhou to Lagos, one tracked route.</h2>
-   <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:44ch">Every order follows the same five steps, and you always know which one it has reached.</p>
+   <h2 id="h-flow">China to Lagos, one tracked route.</h2>
+   <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:44ch">You always know where your order is, from request to delivery.</p>
   </div>
  <div class="viz" role="img" aria-label="Illustration of how an order moves from a supplier in China to a business in Lagos">
   <img class="vbg" src="/assets/phship.jpg" alt="" ${dims('/assets/phship.jpg')} loading="lazy" decoding="async">
@@ -82,10 +82,9 @@ export function home(guides) {
    </div>
    <ol class="steps">
     <li class="done"><i></i><b>Request</b><span>Link or photo</span></li>
-    <li class="done"><i></i><b>Sourced and paid</b><span>Supplier paid in yuan</span></li>
-    <li class="now"><i></i><b>Consolidated</b><span>Guangzhou warehouse</span></li>
-    <li><i></i><b>Shipped</b><span>Air or sea</span></li>
-    <li><i></i><b>Delivered</b><span>Weighed and billed in Lagos</span></li>
+    <li class="done"><i></i><b>Sourced</b><span>Supplier found</span></li>
+    <li class="now"><i></i><b>Shipped</b><span>Air or sea</span></li>
+    <li><i></i><b>Delivered</b><span>To your door in Lagos</span></li>
    </ol>
   </div>
   <div class="modes">
@@ -101,9 +100,9 @@ export function home(guides) {
  <div class="w">
   <p class="big">We source from every country, across Africa, Europe, Asia and beyond. China is our main market and the source of most of our volume.</p>
   <ul>
-   <li>Platforms<span>1688, Taobao, Tmall, Xianyu, Pinduoduo, WeChat</span></li>
-   <li>Payments<span>Suppliers paid in their own currency</span></li>
-   <li>Language<span>We work in Mandarin</span></li>
+   <li>Where<span>Every country, mainly China</span></li>
+   <li>Payments<span>You pay in naira</span></li>
+   <li>Delivery<span>To your door in Lagos</span></li>
   </ul>
  </div>
 </section>
@@ -113,7 +112,7 @@ export function home(guides) {
  <div class="ph">
   <figure>${img('/assets/phport.jpg', 'Shipping containers stacked at a port under a blue sky')}<figcaption><b>Sea freight</b><span>Full and shared containers, about 2 months to Lagos</span></figcaption></figure>
   <figure>${img('/assets/phair.jpg', 'Ground crew loading cargo onto a passenger jet')}<figcaption><b>Air freight</b><span>Express in under 48 hours or standard in about 7 days</span></figcaption></figure>
-  <figure>${img('/assets/phwarehouse.jpg', 'Cartons stacked high in a warehouse')}<figcaption><b>Consolidation</b><span>Orders from many suppliers packed into one shipment</span></figcaption></figure>
+  <figure>${img('/assets/phwarehouse.jpg', 'Cartons stacked high in a warehouse')}<figcaption><b>Mixed orders</b><span>Items from many suppliers in one shipment</span></figcaption></figure>
   <figure>${img('/assets/phproduce.jpg', 'Crates of strawberries, berries and mushrooms')}<figcaption><b>Fresh produce</b><span>Perishables kept at the right temperature in cold rooms</span></figcaption></figure>
  </div>
 </section>
@@ -124,7 +123,7 @@ export function home(guides) {
    <span class="lbl">Price from a photo</span>
    <h2 id="h-pq">Snap it. We'll find it.</h2>
    <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:42ch">Upload a photo of any product. We match it with factory listings and show you an estimated price in naira before you order.</p>
-   <p class="pqnote">Estimates cover the product only. Shipping is added once we know the weight and how fast you want it.</p>
+   <p class="pqnote">Estimates cover the product only. Shipping is quoted separately.</p>
   </div>
   <div>
    <label class="drop" id="pqdrop">
@@ -147,7 +146,7 @@ export function home(guides) {
   <div class="charts">
    <div class="chart" data-eta>
     <h3>Time to Lagos</h3>
-    <p class="sub">Days from our Guangzhou warehouse to Lagos. Tap a bar to compare.</p>
+    <p class="sub">Days from China to Lagos. Tap a bar to compare.</p>
     <div class="bars"></div>
     <div class="est"><label>If your goods leave China on<input type="date"></label><ul aria-live="polite"></ul></div>
    </div>
@@ -290,36 +289,34 @@ export const SVC_PAGES = {
     title: 'Product sourcing agent in China for Nigeria | Dancorp',
     desc: 'Dancorp finds suppliers on 1688, Taobao, Alibaba and beyond, checks quality, pays in yuan and ships to Lagos. One quote in naira. Small and bulk orders.',
     h1: 'Product sourcing and procurement, from China and every other market',
-    lead: 'Send us a product link or a photo. We find the right supplier, negotiate in Mandarin, check the goods, pay the supplier in their own currency and bring your order to Lagos.',
+    lead: 'Send us a product link or a photo. We find the right supplier, check the goods and bring your order to Lagos.',
     img: '/assets/phfactory.jpg', alt: 'Workers checking products on a factory floor',
     related: ['buy-from-1688-in-nigeria', 'alibaba-vs-1688-nigeria', 'china-sourcing-agent-nigeria', 'pay-chinese-suppliers-from-nigeria', 'quality-check-before-shipping', 'buy-machinery-from-china-nigeria'],
     faq: [
       ['What can you source?', 'Most legal goods that Nigeria allows in. Our clients buy consumer electronics, pro-audio equipment, toys and plush goods, gift packaging and industrial machinery, among others. If a product needs a permit or certificate in Nigeria, we tell you before you pay.'],
       ['Do you only buy from China?', 'No. China is our main market, but we source from every country, across Africa, Europe, Asia and beyond.'],
       ['Can I send a photo instead of a link?', 'Yes. Use the <a href="/#pq">photo price search</a> or send the photo on WhatsApp, and our sourcing desk finds matching factories.'],
-      ['Is there a minimum order?', 'Small orders are welcome. Some factories set their own minimum quantity, and we show it in your quote. Consolidation lets you combine items from several suppliers in one shipment.'],
+      ['Is there a minimum order?', 'Small orders are welcome. Some factories set their own minimum quantity, and we show it in your quote. You can combine items from several suppliers in one shipment.'],
       ['How do I pay?', 'You approve the quote in naira and pay Dancorp. We then pay the supplier directly in yuan or their own currency, so you never handle a foreign payment.'],
     ],
     body: g => `
 <h2>What we handle for you</h2>
 <div class="feat">
- <div><h3>Supplier search</h3><p>From a product link, a photo or a description, across 1688, Taobao, Tmall, Xianyu, Pinduoduo, WeChat and trusted factory contacts.</p></div>
- <div><h3>Negotiation in Mandarin</h3><p>We speak to suppliers directly, compare prices and minimum order quantities, and agree terms before you pay.</p></div>
+ <div><h3>Supplier search</h3><p>From a product link, a photo or a description, across Chinese marketplaces such as 1688 and Taobao, and factories.</p></div>
+ <div><h3>Negotiation</h3><p>We speak to suppliers directly, compare prices and minimum order quantities, and agree terms before you pay.</p></div>
  <div><h3>Quality checks</h3><p>We confirm specifications and check goods before they leave China, so problems are caught while the supplier can still fix them.</p></div>
- <div><h3>Supplier payments</h3><p>We settle suppliers in yuan or their own currency on your behalf, using channels such as Alipay and XTransfer.</p></div>
+ <div><h3>Supplier payments</h3><p>We pay suppliers for you, so you only pay us in naira.</p></div>
  <div><h3>Industrial equipment</h3><p>Machinery sourcing with full landed-cost estimates, so you know what the machine costs by the time it reaches you.</p></div>
  <div><h3>Retail agency</h3><p>We link Nigerian retailers and wholesalers to factory-level prices for repeat stock.</p></div>
 </div>
 <h2>Where we buy</h2>
-<p>China is our main market and the source of most of our volume. We buy on <strong>1688</strong>, China's wholesale marketplace, and on <strong>Taobao, Tmall, Xianyu and Pinduoduo</strong>, and we deal with factories over <strong>WeChat</strong>. We also source from Africa, Europe, other parts of Asia and beyond when that gets you a better product or price.</p>
-<h2>How a sourcing order works</h2>
+<p>China is our main market and the source of most of our volume. We also source from Africa, Europe, other parts of Asia and beyond when that gets you a better product or price.</p>
+<h2>How ordering works for you</h2>
 <ol>
  <li><strong>Request.</strong> Send the product link or photo, the quantity and your target price in naira.</li>
- <li><strong>Source.</strong> We compare suppliers and send you a quote in naira.</li>
- <li><strong>Confirm and pay.</strong> You approve and pay; we pay the supplier directly.</li>
- <li><strong>Consolidate.</strong> Goods arrive at our Guangzhou warehouse, where tracking numbers are matched to your order.</li>
- <li><strong>Ship.</strong> Express air, standard air or sea, depending on your budget and deadline.</li>
- <li><strong>Deliver.</strong> Cartons are weighed per client in Lagos, freight is billed, and goods go out for delivery.</li>
+ <li><strong>Quote.</strong> We send you a quote in naira.</li>
+ <li><strong>Confirm.</strong> You approve the quote and pay us.</li>
+ <li><strong>Deliver.</strong> We ship your order to Lagos by the speed you chose and deliver it.</li>
 </ol>
 <h2>What to send us for a fast quote</h2>
 <ul>
@@ -333,14 +330,14 @@ export const SVC_PAGES = {
   },
   cargo: {
     title: 'Cargo from China to Nigeria: air, express and sea | Dancorp',
-    desc: 'Guangzhou to Lagos by express air in under 48 hours, standard air in about 7 days or sea in about 2 months. Consolidation, per-client weighing, door delivery.',
+    desc: 'China to Lagos by express air in under 48 hours, standard air in about 7 days or sea in about 2 months. Small orders welcome, with door delivery.',
     h1: 'Cargo and freight from China to Nigeria',
-    lead: 'Express air in under 48 hours, standard air in about 7 days, or sea freight in about 2 months, from our Guangzhou warehouse to Lagos. Small orders from many suppliers travel together.',
+    lead: 'Express air in under 48 hours, standard air in about 7 days, or sea freight in about 2 months, from China to Lagos. Small orders from many suppliers can travel together.',
     img: '/assets/phair.jpg', alt: 'Ground crew loading cargo onto a passenger jet',
     related: ['china-to-lagos-air-cargo-cost', 'china-to-nigeria-sea-freight', 'express-shipping-china-to-nigeria', 'china-to-nigeria-shipping-time', 'consolidated-shipping-china-nigeria', 'guangzhou-to-lagos-cargo'],
     faq: [
-      ['When do I pay for freight?', 'After your goods land. Cartons are weighed per client on arrival in Lagos and freight is billed then.'],
-      ['Can you ship goods I bought myself?', 'Yes. Tell us before your supplier ships, and we give you the details for our Guangzhou warehouse and match your tracking numbers to your order.'],
+      ['When do I pay for freight?', 'After your goods arrive in Lagos.'],
+      ['Can you ship goods I bought myself?', 'Yes. Tell us before your supplier ships, and we tell you what to do next.'],
       ['How is air cargo charged?', 'Air cargo is usually charged on chargeable weight, which is the higher of the actual weight and the volume weight of your cartons. Use the calculator on this page to see which applies to you, then ask us for today\u2019s rate.'],
       ['Which goods need special handling?', 'Tell us if your goods contain batteries, liquids, powders, magnets or anything flammable. Airlines treat these as special cargo, and some cannot fly at all.'],
       ['Do you deliver outside Lagos?', 'We deliver to your door in Lagos. If you are in another city, tell us where and we will tell you what is possible.'],
@@ -355,14 +352,13 @@ export const SVC_PAGES = {
   <tr><td>Sea freight</td><td>About 2 months</td><td>Bulk and heavy cargo at the lowest cost, in shared or full containers</td></tr>
  </tbody>
 </table></div>
-<p>Times are counted from our Guangzhou warehouse to Lagos. Holidays such as Chinese New Year, and busy seasons, can add delays; we tell you when they apply.</p>
-<h2>How your cargo moves</h2>
-<ol>
- <li>Your suppliers deliver to our <strong>Guangzhou consolidation warehouse</strong>, where tracking numbers are matched to your order.</li>
- <li>Goods from several suppliers are packed into one shipment, so you are not paying for half-empty cartons.</li>
- <li>The shipment leaves by express air, standard air or sea.</li>
- <li>In Lagos, cartons are <strong>weighed per client</strong>, freight is billed, and goods go out for delivery to your door.</li>
-</ol>
+<p>Times are counted from China to Lagos. Holidays such as Chinese New Year, and busy seasons, can add delays; we tell you when they apply.</p>
+<h2>What you get</h2>
+<ul>
+ <li>Items from several suppliers can travel in one shipment.</li>
+ <li>Express air, standard air or sea, by your budget and deadline.</li>
+ <li>Delivery to your door in Lagos.</li>
+</ul>
 <h2>Work out your shipment size</h2>
 <p>Air cargo is charged on whichever is higher: the actual weight or the volume weight. Sea freight is charged on volume, in cubic metres (CBM).</p>
 ${g.calcVol}
@@ -380,7 +376,7 @@ ${g.calcCbm}
       ['How much does an app cost?', 'Every project is quoted on its scope. Tell us what the app must do, who will use it and what it must connect to, and we send a quote.'],
       ['Can you connect WhatsApp to our records?', 'Yes. We build workflows that move orders, payments and customer details between WhatsApp, Google Sheets and your other tools.'],
       ['Do you test the security of existing apps?', 'Yes. We run penetration tests on web apps and systems and report what we find and how to fix it.'],
-      ['What technology do you use?', 'Mostly NestJS, Next.js and PostgreSQL, with AI-assisted development where it helps. We pick what suits your project and team.'],
+      
     ],
     body: g => `
 <h2>What we build</h2>
@@ -389,7 +385,7 @@ ${g.calcCbm}
  <div><h3>Order and inventory systems</h3><p>Track orders from request to delivery and know what you have in stock without counting by hand.</p></div>
  <div><h3>WhatsApp and Google Sheets automations</h3><p>Move orders, receipts and customer details between WhatsApp, Sheets and your team automatically.</p></div>
  <div><h3>AI-assisted workflows</h3><p>Use AI to read documents, draft replies and sort requests, with a person checking what matters.</p></div>
- <div><h3>Web apps and websites</h3><p>Full-stack apps with NestJS, Next.js and PostgreSQL, from first version to launch.</p></div>
+ <div><h3>Web apps and websites</h3><p>Full apps, from first version to launch.</p></div>
  <div><h3>Security testing</h3><p>Penetration testing of web apps and systems, with a clear report of what to fix.</p></div>
 </div>
 <h2>Built by a team that uses its own tools</h2>
@@ -502,8 +498,8 @@ ${phead({ crumbs, label: 'Services', h1: 'Everything between the factory and you
   <h2 id="h-why2">One point of contact, end to end.</h2>
   <div class="why">
    <div><h3>Buy</h3><p>We find and pay the supplier, in China or anywhere else.</p></div>
-   <div><h3>Ship</h3><p>Express, standard air or sea from our Guangzhou warehouse to Lagos.</p></div>
-   <div><h3>Store and deliver</h3><p>Per-client weighing, cold rooms for perishables, and delivery to your door.</p></div>
+   <div><h3>Ship</h3><p>Express, standard air or sea from China to Lagos.</p></div>
+   <div><h3>Store and deliver</h3><p>Cold rooms for perishables, and delivery to your door.</p></div>
    <div><h3>Run it better</h3><p>Apps and automations that keep your orders, stock and payments in order.</p></div>
   </div>
  </div>
@@ -523,7 +519,7 @@ ${phead({ crumbs, label: 'About Dancorp', h1: 'A Lagos trade and logistics group
   <div class="prose">
    <h2 style="margin-top:0">What we do</h2>
    <p>The group runs five lines of business: <a href="/services/sourcing">product sourcing and procurement</a>, <a href="/services/cargo">cargo and freight logistics</a>, <a href="/services/apps-automation">app development and automation</a>, <a href="/services/perishables">imports of fresh and agricultural produce, botanicals and flowers, and livestock</a>, backed by our own cold rooms, and <a href="/services/us-vehicles">vehicle shipping from the US</a>.</p>
-   <p>China is our main market and the source of most of our volume. We work in Mandarin, pay suppliers in yuan, consolidate orders at our warehouse in Guangzhou and deliver in Lagos.</p>
+   <p>China is our main market and the source of most of our volume. We handle the supplier and deliver in Lagos.</p>
    <div class="mv">
     <div><b>Mission</b><span class="mute">Give African retailers and businesses direct, reliable access to global supply at the best possible landed cost.</span></div>
     <div><b>Vision</b><span class="mute">Become Africa's most trusted supply-chain network, built on the trade data that flows through it.</span></div>
@@ -548,8 +544,8 @@ ${phead({ crumbs, label: 'About Dancorp', h1: 'A Lagos trade and logistics group
    <h2 id="h-team">One team, from the first message to your door.</h2>
    <p class="lead">The same Dancorp team finds your supplier, pays them, books the freight and delivers in Lagos, so you always know who to ask.</p>
    <ol class="roles">
-    <li><b>01</b><span>Sourcing desk</span><em>Finds and checks suppliers, in Mandarin</em></li>
-    <li><b>02</b><span>Freight desk</span><em>Consolidates, ships and tracks every carton</em></li>
+    <li><b>01</b><span>Sourcing desk</span><em>Finds and checks suppliers</em></li>
+    <li><b>02</b><span>Freight desk</span><em>Ships and tracks every order</em></li>
     <li><b>03</b><span>Lagos desk</span><em>Weighs, bills and delivers to your door</em></li>
    </ol>
   </div>
@@ -585,23 +581,23 @@ ${ctaBand('Work with Dancorp.', 'Tell us what you want to buy or ship, and we re
 export const FAQ_GROUPS = [
   ['Ordering and sourcing', [
     ['How do I start an order?', 'Send a product link or photo, the quantity and your target price, through the <a href="/contact#quote">quote form</a> or on WhatsApp. We reply with a quote in naira.'],
-    ['Can you buy from 1688, Taobao or Alibaba for me?', 'Yes. We buy on 1688, Taobao, Tmall, Xianyu and Pinduoduo, and deal with factories over WeChat. See <a href="/guides/buy-from-1688-in-nigeria">how buying from 1688 works</a>.'],
+    ['Can you buy from 1688, Taobao or Alibaba for me?', 'Yes. See <a href="/guides/buy-from-1688-in-nigeria">how buying from 1688 works</a>.'],
     ['Can I find a product from a photo?', 'Yes. The <a href="/#pq">photo price search</a> matches your photo with factory listings and shows an estimated price in naira. Our sourcing desk can also search from a photo you send on WhatsApp.'],
     ['Do you source outside China?', 'Yes. We source from every country, across Africa, Europe, Asia and beyond. China is our main market.'],
-    ['Do you accept small orders?', 'Yes. Small orders are welcome, and consolidation lets you combine items from several suppliers in one shipment. Some factories set a minimum quantity, which we show in your quote.'],
+    ['Do you accept small orders?', 'Yes. Small orders are welcome, and you can combine items from several suppliers in one shipment. Some factories set a minimum quantity, which we show in your quote.'],
     ['Do you check quality?', 'Yes. We confirm specifications with the supplier and check goods before they leave China. See <a href="/guides/quality-check-before-shipping">how we check quality</a>.'],
   ]],
   ['Payments', [
     ['Which currency do you quote in?', 'In naira.'],
     ['How are suppliers paid?', 'You pay Dancorp, and we pay the supplier directly in yuan or their own currency, so you never handle a foreign payment yourself.'],
-    ['Can the price change after I pay?', 'The product price is agreed with the supplier before you pay. Freight is billed separately once your goods land in Lagos and are weighed.'],
+    ['Can the price change after I pay?', 'The product price is agreed with the supplier before you pay. Freight is billed separately once your goods arrive in Lagos.'],
     ['Do I need a Form M?', 'For formal imports through Nigerian banks and ports, a Form M is registered with your bank when the order is placed. Read <a href="/guides/import-from-china-to-nigeria">how importing works</a>, and ask us which route suits your order.'],
   ]],
   ['Shipping', [
-    ['How long does shipping take?', 'From our Guangzhou warehouse to Lagos: express air in under 48 hours, standard air in about 7 days, and sea freight in about 2 months.'],
+    ['How long does shipping take?', 'From China to Lagos: express air in under 48 hours, standard air in about 7 days, and sea freight in about 2 months.'],
     ['How is freight charged?', 'Air cargo is usually charged on chargeable weight, the higher of actual weight and volume weight. Sea freight is charged on volume in cubic metres (CBM). Our <a href="/guides/china-to-lagos-air-cargo-cost">air cargo guide</a> has a calculator.'],
-    ['When do I pay for freight?', 'After your goods land. Cartons are weighed per client in Lagos and freight is billed then.'],
-    ['Can I ship goods I already bought?', 'Yes. We give you the details for our Guangzhou warehouse and match your tracking numbers to your order.'],
+    ['When do I pay for freight?', 'After your goods arrive in Lagos.'],
+    ['Can I ship goods I already bought?', 'Yes. Tell us before your supplier ships, and we tell you what to do next.'],
     ['What can\u2019t be shipped by air?', 'Batteries, liquids, powders, magnets and flammable goods need special handling, and some cannot fly at all. Tell us what your goods contain before they ship.'],
     ['Does Chinese New Year affect shipping?', 'Yes. Factories and logistics in China slow down or stop for several weeks around the holiday. See <a href="/guides/chinese-new-year-shipping-nigeria">when to order before Chinese New Year</a>.'],
   ]],

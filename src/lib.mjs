@@ -18,7 +18,7 @@ export const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden
 
 export const SERVICES = [
   { slug: 'sourcing', n: 'Product sourcing and procurement', short: 'Sourcing and procurement', blurb: 'We find, check and buy products from factories and wholesalers in any country, mainly China, and pay suppliers in their own currency.' },
-  { slug: 'cargo', n: 'Cargo and freight to Nigeria', short: 'Cargo and freight', blurb: 'Express air in under 48 hours, standard air in about 7 days, or sea freight in about 2 months, from our Guangzhou warehouse to Lagos.' },
+  { slug: 'cargo', n: 'Cargo and freight to Nigeria', short: 'Cargo and freight', blurb: 'Express air in under 48 hours, standard air in about 7 days, or sea freight in about 2 months, from China to Lagos.' },
   { slug: 'apps-automation', n: 'Apps and automation', short: 'Apps and automation', blurb: 'Web apps, dashboards and WhatsApp and Google Sheets automations for Nigerian businesses.' },
   { slug: 'perishables', n: 'Perishables and cold rooms', short: 'Perishables and cold rooms', blurb: 'Fresh and agricultural produce, botanicals and flowers, and livestock, with perishables kept in our own cold rooms.' },
   { slug: 'us-vehicles', n: 'Vehicle shipping from the US', short: 'US vehicle shipping', blurb: 'Cars shipped from the US to Nigeria, with a VIN history check and a landed-cost estimate before you buy.' },
