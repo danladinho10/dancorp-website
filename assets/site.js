@@ -80,7 +80,7 @@ $$('[data-vol]').forEach(function(box){
  var ticks=[[1,'Ships','first'],[7,'1 week',''],[30,'1 month',''],[60,'2 months','end']];
  ruler.insertAdjacentHTML('beforeend',ticks.map(function(t){return '<div class="tick '+t[2]+'" style="left:'+pos(t[0])+'%"><span>'+t[1]+'</span></div>'}).join('')+modes.map(function(m,i){return '<button class="mk'+(i===2?' last':'')+'" type="button" style="left:'+pos(m.d)+'%" aria-pressed="false"><b>'+esc(m.n)+'</b><i></i><em></em></button>'}).join(''));
  var mks=$$('.mk',ruler),si=$('#shipinfo');
- function show(i){mks.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});var m=modes[i];si.innerHTML='<div class="t swap">'+esc(m.t)+'</div><div class="swap"><p>'+esc(m.n)+' from our Guangzhou consolidation warehouse to Lagos. '+esc(m.p)+'</p><p class="note">Goods are weighed per client on arrival, and freight is billed only after they land.</p></div>'}
+ function show(i){mks.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});var m=modes[i];si.innerHTML='<div class="t swap">'+esc(m.t)+'</div><div class="swap"><p>'+esc(m.n)+' from China to Lagos. '+esc(m.p)+'</p><p class="note">Freight is billed only after your goods land.</p></div>'}
  mks.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});show(1)})();
 
 /* number tiles count-up (home) */
