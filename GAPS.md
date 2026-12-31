@@ -27,3 +27,7 @@ Nothing below was invented. Each item is left out of the site or written without
 - The quote form opens WhatsApp or email with the message filled in. A form that saves leads on the server needs a choice of where leads go.
 - Search volume data for keywords (Google Keyword Planner or similar) wasn't available here.
 - Outside source links (DHL, GTBank, SON, trade.gov) were read during research; they couldn't be re-checked from this workspace just now.
+
+## Photo search pages
+- Tested with sample data only. The product page uses TMAPI's product details API, which uses up your TMAPI balance; check one real search after going live.
+- A product link sent to you on WhatsApp doesn't show the 1688 product number. You'd find the item from its photos and title, unless you want a private lookup page added for you.

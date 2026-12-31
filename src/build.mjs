@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { layout, phead, ctaBand, faqHtml, faqSchema, esc, waLink, ICON_WA, SITE, NAME, BUILD_DATE, SERVICES } from './lib.mjs';
-import { home, HOME_FAQ, servicePage, servicesIndex, about, faqPage, contact, guidesIndex, notFound } from './pages.mjs';
+import { home, HOME_FAQ, servicePage, servicesIndex, about, faqPage, contact, guidesIndex, notFound, photoSearch, productPage } from './pages.mjs';
 import { GUIDES, CALCS, SRC } from './guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,13 +19,14 @@ out('assets/site.css', minCss);
 const CSS = `/assets/site.css?v=${h}`;
 const js = readFileSync(join(ROOT, 'src/site.js'), 'utf8');
 out('assets/site.js', js);
+const JSV = createHash('sha256').update(js).digest('hex').slice(0, 8);
 
 const MONTH = new Date(BUILD_DATE + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const pages = [];
-const add = p => { pages.push(p); const file = p.path === '/' ? 'index.html' : p.path === '/404' ? '404.html' : p.path.slice(1) + '.html'; out(file, layout({ ...p, css: CSS, guides: GUIDES })); };
+const add = p => { pages.push(p); const file = p.path === '/' ? 'index.html' : p.path === '/404' ? '404.html' : p.path.slice(1) + '.html'; out(file, layout({ ...p, css: CSS, guides: GUIDES }).replace('src="/assets/site.js"', `src="/assets/site.js?v=${JSV}"`)); };
 
 // home
-add({ path: '/', title: 'Dancorp Global Cycle Network | Buy from China, ship to Lagos', desc: 'Lagos sourcing and freight company. We buy from 1688, Taobao and factories worldwide, pay suppliers in yuan and ship to Lagos by express air in 48 hours, air or sea.', body: home(GUIDES), crumbs: null, og: '/assets/phhero.jpg', schema: [faqSchema(HOME_FAQ)], preload: '<link rel="preload" as="image" href="/assets/phhero.jpg" fetchpriority="high">\n' });
+add({ path: '/', title: 'Dancorp Global Cycle Network | Buy from China, ship to Lagos', desc: 'Lagos sourcing and freight company. We buy from factories worldwide, mainly in China, and ship to Lagos by express air in 48 hours, air or sea.', body: home(GUIDES), crumbs: null, og: '/assets/phhero.jpg', schema: [faqSchema(HOME_FAQ)], preload: '<link rel="preload" as="image" href="/assets/phhero.jpg" fetchpriority="high">\n' });
 
 // services
 add(servicesIndex(GUIDES));
@@ -64,6 +65,8 @@ ${ctaBand('Want us to handle it?', 'Send what you need and we reply with a quote
 }
 
 add(notFound());
+add(photoSearch());
+add(productPage());
 
 // sitemap, robots, llms.txt
 const live = pages.filter(p => !p.noindex);

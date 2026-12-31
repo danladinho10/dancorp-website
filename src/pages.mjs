@@ -1,5 +1,6 @@
 // Core pages: home, services, about, FAQ, contact, guides index, 404.
-import { esc, waLink, ICON_WA, SERVICES, PHONES, EMAIL, WA, CAC, NAME, SITE, phead, ctaBand, quoteForm, faqHtml, faqSchema, dims } from './lib.mjs';
+import { esc, waLink, ICON_WA, SERVICES, PHONES, EMAIL, WA, CAC, NAME, SITE, phead, ctaBand, quoteForm, faqHtml, faqSchema, dims, crumbsHtml } from './lib.mjs';
+const ICON_WA_SMALL = ICON_WA;
 
 const img = (src, alt, extra = '') => `<img src="${src}" alt="${esc(alt)}" ${dims(src)} loading="lazy" decoding="async"${extra}>`;
 const relList = (guides, slugs) => `<div class="box"><h2>Related guides</h2><ul>${slugs.map(s => guides.find(g => g.slug === s)).filter(Boolean).map(g => `<li><a href="/guides/${g.slug}">${esc(g.nav || g.h1)}</a></li>`).join('')}</ul></div>`;
@@ -7,7 +8,7 @@ const quoteBox = (svc, wa) => `<div class="box"><h2>Get a quote</h2><p>Tell us w
 const serviceSchema = (s, desc) => ({ '@type': 'Service', name: s.n, serviceType: s.short, description: desc, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'Country', name: 'Nigeria' }, url: SITE + '/services/' + s.slug });
 
 export const HOME_FAQ = [
-  ['Can Dancorp buy from 1688 or Taobao for me?', 'Yes. Send us the product link or a photo. We find the supplier, buy the goods and ship them to Lagos. You get one quote in naira.'],
+  ['Can Dancorp buy from China for me?', 'Yes. Send us the product link or a photo. We find the supplier, buy the goods and ship them to Lagos. You get one quote in naira.'],
   ['How long does shipping from China to Lagos take?', 'Express air arrives in under 48 hours, standard air in about 7 days, and sea freight in about 2 months.'],
   ['When do I pay for freight?', 'Freight is billed after your goods arrive in Lagos.'],
   ['Do you only source from China?', 'No. We source from every country, across Africa, Europe, Asia and beyond. China is our main market and the source of most of our volume.'],
@@ -27,7 +28,7 @@ export function home(guides) {
   const SECTORS = [['Gifts and toys', 'Plush toys, dolls, gift packaging and gift items'], ['Consumer electronics', 'Smartphones and accessories'], ['Pro audio', 'Speakers, amplifiers and event sound equipment'], ['Industrial equipment', 'Packaging and processing machinery'], ['Agriculture and perishables', 'Fresh and agricultural produce, botanicals and flowers, and livestock'], ['Automotive', 'Used-car buyers and dealers']];
   const AHEAD = [['Wider reach', 'Serving more buyers across Lagos and online.'], ['Trade finance', 'Helping larger buyers fund bigger orders from overseas.'], ['Supply-chain intelligence', 'Using pricing, demand and shipping data from our network to help African businesses buy smarter.']];
   const TILES = [['5', 'Business divisions'], ['6', 'Sourcing platforms we buy on'], ['3', 'Shipping options to Lagos'], ['48h', 'Fastest air delivery'], ['27,000+', 'Kg of cargo shipped in 2026'], ['¥1.35M+', 'Worth of goods sourced since 2025', '≈ ₦317M+ at ₦235 to ¥1']];
-  const top = ['buy-from-1688-in-nigeria', 'china-to-lagos-air-cargo-cost', 'import-from-china-to-nigeria', 'china-to-nigeria-sea-freight', 'pay-chinese-suppliers-from-nigeria', 'china-to-nigeria-shipping-time'].map(s => guides.find(g => g.slug === s)).filter(Boolean);
+  const top = ['china-sourcing-agent-nigeria', 'china-to-lagos-air-cargo-cost', 'import-from-china-to-nigeria', 'china-to-nigeria-sea-freight', 'pay-chinese-suppliers-from-nigeria', 'china-to-nigeria-shipping-time'].map(s => guides.find(g => g.slug === s)).filter(Boolean);
 
   return `
 <div class="hero" id="top">
@@ -122,7 +123,7 @@ export function home(guides) {
   <div class="rv">
    <span class="lbl">Price from a photo</span>
    <h2 id="h-pq">Snap it. We'll find it.</h2>
-   <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:42ch">Upload a photo of any product. We match it with factory listings and show you an estimated price in naira before you order.</p>
+   <p class="lead" style="font:500 clamp(19px,1.8vw,22px)/1.45 var(--sans);margin:22px 0 0;color:var(--mute);max-width:42ch">Upload a photo of any product. We open the closest factory matches on their own page, each with photos, options and an estimated price in naira.</p>
    <p class="pqnote">Estimates cover the product only. Shipping is quoted separately.</p>
   </div>
   <div>
@@ -133,7 +134,6 @@ export function home(guides) {
    </label>
    <div class="pqbar"><button class="btn solid" type="button" id="pqgo" disabled>Find matching products <span class="arrow">&rarr;</span></button><a class="btn" id="pqwa" href="https://wa.me/${WA}" target="_blank" rel="noopener">Get an exact quote on WhatsApp</a></div>
    <p class="pqmsg" id="pqmsg" role="status" aria-live="polite"></p>
-   <div class="pqres" id="pqres"></div>
   </div>
  </div>
 </section>
@@ -287,7 +287,7 @@ export function home(guides) {
 export const SVC_PAGES = {
   sourcing: {
     title: 'Product sourcing agent in China for Nigeria | Dancorp',
-    desc: 'Dancorp finds suppliers on 1688, Taobao, Alibaba and beyond, checks quality, pays in yuan and ships to Lagos. One quote in naira. Small and bulk orders.',
+    desc: 'Dancorp finds suppliers in China and worldwide, checks quality and ships to Lagos. One quote in naira, for small and bulk orders.',
     h1: 'Product sourcing and procurement, from China and every other market',
     lead: 'Send us a product link or a photo. We find the right supplier, check the goods and bring your order to Lagos.',
     img: '/assets/phfactory.jpg', alt: 'Workers checking products on a factory floor',
@@ -302,7 +302,7 @@ export const SVC_PAGES = {
     body: g => `
 <h2>What we handle for you</h2>
 <div class="feat">
- <div><h3>Supplier search</h3><p>From a product link, a photo or a description, across Chinese marketplaces such as 1688 and Taobao, and factories.</p></div>
+ <div><h3>Supplier search</h3><p>From a product link, a photo or a description, across marketplaces and factories in China and beyond.</p></div>
  <div><h3>Negotiation</h3><p>We speak to suppliers directly, compare prices and minimum order quantities, and agree terms before you pay.</p></div>
  <div><h3>Quality checks</h3><p>We confirm specifications and check goods before they leave China, so problems are caught while the supplier can still fix them.</p></div>
  <div><h3>Supplier payments</h3><p>We pay suppliers for you, so you only pay us in naira.</p></div>
@@ -581,7 +581,7 @@ ${ctaBand('Work with Dancorp.', 'Tell us what you want to buy or ship, and we re
 export const FAQ_GROUPS = [
   ['Ordering and sourcing', [
     ['How do I start an order?', 'Send a product link or photo, the quantity and your target price, through the <a href="/contact#quote">quote form</a> or on WhatsApp. We reply with a quote in naira.'],
-    ['Can you buy from 1688, Taobao or Alibaba for me?', 'Yes. See <a href="/guides/buy-from-1688-in-nigeria">how buying from 1688 works</a>.'],
+    ['Can you buy from Chinese marketplaces for me?', 'Yes. Send us a product link or a photo and we reply with a quote in naira.'],
     ['Can I find a product from a photo?', 'Yes. The <a href="/#pq">photo price search</a> matches your photo with factory listings and shows an estimated price in naira. Our sourcing desk can also search from a photo you send on WhatsApp.'],
     ['Do you source outside China?', 'Yes. We source from every country, across Africa, Europe, Asia and beyond. China is our main market.'],
     ['Do you accept small orders?', 'Yes. Small orders are welcome, and you can combine items from several suppliers in one shipment. Some factories set a minimum quantity, which we show in your quote.'],
@@ -680,4 +680,59 @@ ${ctaBand()}`;
 export function notFound() {
   const body = `<section class="nf"><div class="w"><span class="lbl">Page not found</span><h1 style="font-size:clamp(38px,5vw,64px);margin-bottom:20px">We couldn't find that page.</h1><p class="mute" style="max-width:52ch">It may have moved. Try the links below, or message us on WhatsApp.</p><div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn solid" href="/">Go to the home page</a><a class="btn" href="/guides">Read our guides</a><a class="btn" href="/contact">Contact us</a></div></div></section>`;
   return { path: '/404', title: 'Page not found | Dancorp', desc: 'This page could not be found.', body, crumbs: null, noindex: true };
+}
+
+/* ---------------- photo search results + product page ---------------- */
+export function photoSearch() {
+  const crumbs = [['/', 'Home'], ['/photo-search', 'Photo search']];
+  const body = `
+${phead({ crumbs, label: 'Photo search', h1: 'Find a product from a photo', lead: 'Upload a photo of any product. We show the closest factory matches with an estimated price in naira. Tap one to see its photos, options and details.', cta: false })}
+<section class="doc" style="padding-top:0;border-top:0">
+ <div class="w psw">
+  <div class="pshead">
+   <label class="drop pssmall" id="psdrop">
+    <input type="file" id="psfile" accept="image/*" aria-label="Upload a product photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>
+    <b>Upload a product photo</b><span>JPG or PNG from your phone or computer.</span>
+   </label>
+   <div>
+    <p class="pqmsg" id="psmsg" role="status" aria-live="polite">Choose a photo to start.</p>
+    <p class="pqnote">Estimates cover the product only. Shipping is quoted separately.</p>
+    <a class="btn" id="pswa" href="${waLink('Hello Dancorp, I want a quote for a product from a photo. I will send the photo here.')}" target="_blank" rel="noopener">Send the photo on WhatsApp instead</a>
+   </div>
+  </div>
+  <div class="psgrid" id="psres" aria-live="polite"></div>
+ </div>
+</section>`;
+  return { path: '/photo-search', title: 'Find a product from a photo | Dancorp', desc: 'Upload a product photo and see the closest factory matches with estimated prices in naira.', body, crumbs, noindex: true };
+}
+
+export function productPage() {
+  const crumbs = [['/', 'Home'], ['/photo-search', 'Photo search'], ['/product', 'Product']];
+  const body = `
+<section class="doc prodw" style="border-top:0">
+ <div class="w">
+  ${crumbsHtml(crumbs)}
+  <p class="pqmsg" id="prmsg" role="status" aria-live="polite">Loading the product...</p>
+  <div class="prod" id="prod" hidden>
+   <div class="pgal">
+    <div class="pmain" id="pmain" tabindex="0" aria-label="Product photos"></div>
+    <div class="pthumbs" id="pthumbs"></div>
+   </div>
+   <div class="pinfo">
+    <h1 id="ptitle"></h1>
+    <div class="pprice" id="pprice"></div>
+    <div id="ptiers"></div>
+    <div id="popts"></div>
+    <div class="pact">
+     <a class="btn solid" id="pwa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${ICON_WA_SMALL}Get an exact quote on WhatsApp</a>
+     <a class="btn" href="/photo-search">Back to results</a>
+    </div>
+    <p class="pqnote">Prices are estimates for the product only, before shipping. We confirm the final price with you.</p>
+   </div>
+  </div>
+  <div id="pdet"></div>
+ </div>
+</section>`;
+  return { path: '/product', title: 'Product details | Dancorp', desc: 'Product photos, options and an estimated price in naira.', body, crumbs, noindex: true };
 }

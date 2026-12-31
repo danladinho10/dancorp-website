@@ -101,24 +101,63 @@ if('IntersectionObserver' in window&&!reduce){var tio=new IntersectionObserver(f
   var cp=$('[data-copy]',out);cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(msg).then(function(){cp.textContent='Copied'}).catch(function(){cp.textContent='Select the text to copy'})};
   if(window.gtag)gtag('event','generate_lead')})})();
 
-/* photo to price */
-(function(){var fi=$('#pqfile');if(!fi)return;var go=$('#pqgo'),msg=$('#pqmsg'),res=$('#pqres'),drop=$('#pqdrop'),wa=$('#pqwa');
- var b64=null,pick=null,WAB='https://wa.me/'+WA+'?text=';
- var setWa=function(){var t='Hello Dancorp, I want a quote for a product I found with your photo search.';if(pick)t+=' Item: '+pick+'.';t+=' I will send the photo here.';wa.href=WAB+encodeURIComponent(t)};setWa();
- var shrink=function(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,m=900,qq=.82,o;for(var k=0;k<8;k++){var sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);o=c.toDataURL('image/jpeg',qq);if(o.length*.75<95000)break;if(qq>.55)qq-=.1;else m=Math.round(m*.8)}URL.revokeObjectURL(u);ok(o)};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})};
- fi.addEventListener('change',function(){var file=fi.files&&fi.files[0];if(!file)return;msg.textContent='Preparing your photo...';res.innerHTML='';pick=null;setWa();
-  shrink(file).then(function(d){b64=d.split(',')[1];$$('img',drop).forEach(function(e){e.remove()});var pv=new Image();pv.src=d;pv.alt='Your photo';drop.insertBefore(pv,$('b',drop));$('svg',drop).style.display='none';go.disabled=false;msg.textContent='Photo ready. Tap Find matching products.'}).catch(function(){msg.textContent='That file could not be read. Try a JPG or PNG photo.'})});
- ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
- ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove('over')})});
- drop.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length){fi.files=e.dataTransfer.files;fi.dispatchEvent(new Event('change'))}});
+/* photo search: home upload -> /photo-search results -> /product page */
+(function(){
+ var KI='dc_pq_img',KR='dc_pq_res',WAB='https://wa.me/'+WA+'?text=';
+ var ss={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v);return true}catch(e){return false}},drop:function(k){try{sessionStorage.removeItem(k)}catch(e){}}};
  var naira=function(n){return '\u20a6'+Math.round(n).toLocaleString('en-NG')};
- go.addEventListener('click',function(){if(!b64)return;go.disabled=true;msg.textContent='Searching factory listings...';res.innerHTML='';
-  fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:b64})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){var it=(j.items||[]).slice(0,6);
-   if(!it.length){msg.textContent='We could not find a close match. Send the photo on WhatsApp and our sourcing desk will look for you.';return}
-   msg.textContent=j.priced?'Closest matches, with estimated product prices in naira. Tap one to include it in your WhatsApp request.':'Closest matches. Tap one and send it on WhatsApp for a price in naira.';
-   res.innerHTML=it.map(function(x,i){return '<button type="button" class="pqi" aria-pressed="false" data-i="'+i+'"><img src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>'+esc(x.title)+'</b>'+(x.ngn?'<strong>From '+naira(x.ngn)+'</strong>':'')+(x.moq?'<span>Minimum order '+esc(String(x.moq))+'</span>':'')+'</div></button>'}).join('');
-   $$('.pqi',res).forEach(function(b){b.addEventListener('click',function(){$$('.pqi',res).forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');var x=it[+b.dataset.i];pick=x.title+(x.ngn?' (estimate from '+naira(x.ngn)+')':'');setWa()})})
-  }).catch(function(){msg.textContent='Photo search is not available right now. Send the photo on WhatsApp and we will quote you in naira.'}).then(function(){go.disabled=false})})})();
+ var shrink=function(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,m=900,qq=.82,o;for(var k=0;k<8;k++){var sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);o=c.toDataURL('image/jpeg',qq);if(o.length*.75<95000)break;if(qq>.55)qq-=.1;else m=Math.round(m*.8)}URL.revokeObjectURL(u);ok(o)};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})};
+ var preview=function(box,d){$$('img',box).forEach(function(e){e.parentNode.removeChild(e)});var pv=new Image();pv.src=d;pv.alt='Your photo';box.insertBefore(pv,$('b',box));var sv=$('svg',box);if(sv)sv.style.display='none'};
+ var dnd=function(box,fi){['dragenter','dragover'].forEach(function(t){box.addEventListener(t,function(e){e.preventDefault();box.classList.add('over')})});['dragleave','drop'].forEach(function(t){box.addEventListener(t,function(){box.classList.remove('over')})});box.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files.length){fi.files=e.dataTransfer.files;fi.dispatchEvent(new Event('change'))}})};
+
+ /* home: pick a photo, then open the results page */
+ var hf=$('#pqfile');
+ if(hf){var go=$('#pqgo'),hm=$('#pqmsg'),hd=$('#pqdrop'),img=null;dnd(hd,hf);
+  hf.addEventListener('change',function(){var f=hf.files&&hf.files[0];if(!f)return;hm.textContent='Preparing your photo...';
+   shrink(f).then(function(d){img=d;preview(hd,d);go.disabled=false;hm.textContent='Photo ready. Tap Find matching products.'}).catch(function(){hm.textContent='That file could not be read. Try a JPG or PNG photo.'})});
+  go.addEventListener('click',function(){if(!img)return;ss.drop(KR);if(ss.set(KI,img))location.href='/photo-search';else hm.textContent='Your browser blocked this. Open the photo search page and upload the photo there.'})}
+
+ /* results page */
+ var pf=$('#psfile');
+ if(pf){var pm=$('#psmsg'),pr=$('#psres'),pd=$('#psdrop');dnd(pd,pf);
+  var card=function(x){var inner='<img src="'+esc(x.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"><div><b>'+esc(x.title)+'</b>'+(x.ngn?'<strong>From '+naira(x.ngn)+'</strong>':'<strong>Ask for a price</strong>')+(x.moq?'<span>Minimum order '+esc(String(x.moq))+'</span>':'')+'</div>';
+   return x.t?'<a class="psi" href="/product?t='+encodeURIComponent(x.t)+'">'+inner+'</a>':'<div class="psi">'+inner+'</div>'};
+  var show=function(j){var it=(j.items||[]);if(!it.length){pm.textContent='We could not find a close match. Send the photo on WhatsApp and we will look for you.';pr.innerHTML='';return}
+   pm.textContent=it.length+(it.length===1?' match':' matches')+(j.priced?', with estimated product prices in naira. Tap one for details.':'. Tap one for details and a price on WhatsApp.');pr.innerHTML=it.map(card).join('')};
+  var run=function(d){preview(pd,d);pm.textContent='Searching factory listings...';pr.innerHTML='<div class="psload"></div><div class="psload"></div><div class="psload"></div>';
+   fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:d.split(',')[1]})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){ss.set(KR,JSON.stringify(j));show(j)})
+   .catch(function(){pr.innerHTML='';pm.textContent='Photo search is not available right now. Send the photo on WhatsApp and we will quote you in naira.'})};
+  pf.addEventListener('change',function(){var f=pf.files&&pf.files[0];if(!f)return;pm.textContent='Preparing your photo...';shrink(f).then(function(d){ss.set(KI,d);ss.drop(KR);run(d)}).catch(function(){pm.textContent='That file could not be read. Try a JPG or PNG photo.'})});
+  var si=ss.get(KI),sr=ss.get(KR);
+  if(si&&sr){preview(pd,si);try{show(JSON.parse(sr))}catch(e){run(si)}}else if(si)run(si)}
+
+ /* product page */
+ var pp=$('#prod');
+ if(pp){var msg=$('#prmsg'),t=new URLSearchParams(location.search).get('t');
+  var fail=function(){msg.innerHTML='We could not load this product. <a href="/photo-search">Go back to the results</a> or send the photo on WhatsApp.'};
+  if(!t){fail();return}
+  fetch('/api/product?t='+encodeURIComponent(t)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(p){
+   document.title=p.title.slice(0,60)+' | Dancorp';$('#ptitle').textContent=p.title;
+   var main=$('#pmain'),th=$('#pthumbs');
+   main.innerHTML=p.imgs.map(function(u,i){return '<img src="'+esc(u)+'" alt="'+(i?'':esc(p.title))+'" referrerpolicy="no-referrer"'+(i?' loading="lazy"':'')+'>'}).join('');
+   th.innerHTML=p.imgs.length>1?p.imgs.map(function(u,i){return '<button type="button" aria-label="Photo '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'}).join(''):'';
+   $$('button',th).forEach(function(b,i){b.addEventListener('click',function(){main.scrollTo({left:main.clientWidth*i,behavior:'smooth'})})});
+   var unit=p.unit&&/^[a-z ]+$/i.test(p.unit)?p.unit:'piece';
+   var pr=p.ngnMin?'<b>'+naira(p.ngnMin)+(p.ngnMax&&p.ngnMax>p.ngnMin?' to '+naira(p.ngnMax):'')+'</b><span>estimated price per '+esc(unit)+'</span>':'<b>Ask for a price</b>';
+   if(p.moq)pr+='<em>Minimum order '+esc(String(p.moq))+'</em>';$('#pprice').innerHTML=pr;
+   if(p.tiers&&p.tiers.length>1)$('#ptiers').innerHTML='<div class="ptier">'+p.tiers.map(function(x){return '<div><b>'+naira(x.ngn)+'</b><span>from '+x.from+'</span></div>'}).join('')+'</div>';
+   var sel={};
+   $('#popts').innerHTML=(p.options||[]).map(function(o,oi){return '<div class="popt"><p><b>'+esc(o.name)+'</b><span data-sel="'+oi+'"></span></p><div class="pchips">'+o.values.map(function(v,vi){return '<button type="button" aria-pressed="false" data-o="'+oi+'" data-v="'+vi+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<span>'+esc(v.name)+'</span></button>'}).join('')+'</div></div>'}).join('');
+   var setWa=function(){var parts=Object.keys(sel).map(function(k){return p.options[k].name+': '+p.options[k].values[sel[k]].name});
+    var tx='Hello Dancorp, I want a quote for this product: '+p.title+'.'+(parts.length?' Options: '+parts.join(', ')+'.':'')+(p.ngnMin?' Estimate shown: from '+naira(p.ngnMin)+'.':'')+' Product page: '+location.href+' Quantity: ';$('#pwa').href=WAB+encodeURIComponent(tx)};
+   $$('#popts button').forEach(function(b){b.addEventListener('click',function(){var o=+b.dataset.o,v=+b.dataset.v;$$('#popts button[data-o="'+o+'"]').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel[o]=v;$('[data-sel="'+o+'"]').textContent=p.options[o].values[v].name;
+     var vi=p.options[o].values[v].img;if(vi){var im=$('img',main);if(im){im.src=vi;main.scrollTo({left:0})}}setWa()})});
+   setWa();
+   var rows=(p.props||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'});
+   if(p.pack&&p.pack.kg)rows.unshift('<tr><th>Package weight</th><td>'+esc(String(p.pack.kg))+' kg</td></tr>'+(p.pack.l&&p.pack.w&&p.pack.h?'<tr><th>Package size</th><td>'+[p.pack.l,p.pack.w,p.pack.h].map(String).map(esc).join(' \u00d7 ')+' cm</td></tr>':''));
+   if(rows.length)$('#pdet').innerHTML='<div class="prose"><h2>Product details</h2><div class="tbl"><table><tbody>'+rows.join('')+'</tbody></table></div><p class="pqnote">Details come from the factory listing and are translated automatically. We confirm them before you order.</p></div>';
+   msg.hidden=true;pp.hidden=false}).catch(fail)}
+})();
 
 $$('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear()});
 })();

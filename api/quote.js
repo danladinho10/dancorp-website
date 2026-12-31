@@ -6,6 +6,7 @@
 //   PRICE_MULTIPLIER optional alternative, e.g. 1.15. Defaults to 1.
 // Defaults: ₦240 to ¥1 plus 5%. TMAPI accepts JPEG base64 up to 100KB (about 136000 chars).
 const BASE = process.env.TMAPI_BASE_URL || 'https://api.tmapi.top';
+const { encId, pricer, httpsImg, clean } = require('./_lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'POST only' }); return; }
@@ -29,18 +30,17 @@ module.exports = async (req, res) => {
     const sj = await s.json();
     if (!sj || sj.code !== 200) console.error('tmapi search', s.status, sj && sj.code, sj && sj.msg);
     const items = (sj && sj.data && sj.data.items) || [];
-    const rate = parseFloat(process.env.NGN_PER_CNY || '240');
-    const mp = parseFloat(process.env.MARKUP_PERCENT || '5');
-    const mult = mp > 0 ? 1 + mp / 100 : (parseFloat(process.env.PRICE_MULTIPLIER || '1') || 1);
-    const priced = rate > 0;
-    const out = items.slice(0, 6).map(it => {
+    const { priced, ngn } = pricer();
+    const out = items.slice(0, 12).map(it => {
       const pi = it.price_info || {};
-      const cny = parseFloat(pi.wholesale_price || it.price || pi.origin_price || '');
-      let ngn = null;
-      if (priced && cny > 0) ngn = Math.ceil((cny * rate * mult) / 100) * 100;
-      // Only safe fields go to the browser: no yuan price, no rate, no supplier or 1688 link.
-      return { title: String(it.title || '').slice(0, 140), img: String(it.img || ''), moq: it.quantity_begin || null, ngn };
-    }).filter(x => x.title && /^https:\/\//.test(x.img));
+      const id = it.item_id || it.offer_id || it.id;
+      // Only safe fields go to the browser: no yuan price, no rate, no supplier, no 1688 link or product number.
+      return {
+        title: clean(it.title, 140), img: httpsImg(it.img || it.image || it.main_img),
+        moq: it.quantity_begin || null, ngn: ngn(pi.wholesale_price || it.price || pi.origin_price),
+        t: /^\d{6,16}$/.test(String(id || '')) ? encId(id) : null
+      };
+    }).filter(x => x.title && x.img);
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ priced, items: out });
   } catch (e) {
