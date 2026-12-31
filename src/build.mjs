@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { layout, phead, ctaBand, faqHtml, faqSchema, esc, waLink, ICON_WA, SITE, NAME, BUILD_DATE, SERVICES } from './lib.mjs';
-import { home, HOME_FAQ, servicePage, servicesIndex, about, faqPage, contact, guidesIndex, notFound, photoSearch, productPage } from './pages.mjs';
+import { home, HOME_FAQ, servicePage, servicesIndex, about, faqPage, contact, guidesIndex, notFound, photoSearch, productPage, quoteList } from './pages.mjs';
 import { GUIDES, CALCS, SRC } from './guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,6 +67,7 @@ ${ctaBand('Want us to handle it?', 'Send what you need and we reply with a quote
 add(notFound());
 add(photoSearch());
 add(productPage());
+add(quoteList());
 
 // sitemap, robots, llms.txt
 const live = pages.filter(p => !p.noindex);

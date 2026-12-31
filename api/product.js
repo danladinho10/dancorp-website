@@ -3,7 +3,7 @@
 // Returns only what a customer needs: photos, English title, options, minimum order,
 // package size and naira estimates. No yuan, no rate, no supplier, no 1688 link or number.
 const BASE = process.env.TMAPI_BASE_URL || 'https://api.tmapi.top';
-const { decId, pricer, httpsImg, clean } = require('./_lib');
+const { decId, pricer, httpsImg, clean, placeEn } = require('./_lib');
 
 async function detail(key, id) {
   const q = new URLSearchParams({ item_id: id, language: 'en' });
@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
     .filter(p => p.from && p.ngn).slice(0, 5);
   const options = (d.sku_props || []).slice(0, 4).map(p => ({
     name: clean(p.prop_name, 40),
-    values: (p.values || []).slice(0, 40).map(v => ({ name: clean(v.name, 60), img: httpsImg(v.imageUrl) })).filter(v => v.name)
+    values: (p.values || []).slice(0, 40).map(v => ({ k: String(p.pid) + ':' + String(v.vid), name: clean(v.name, 60), img: httpsImg(v.imageUrl) })).filter(v => v.name)
   })).filter(p => p.name && p.values.length);
   const props = [];
   for (const o of (d.product_props || [])) {
@@ -42,8 +42,11 @@ module.exports = async (req, res) => {
       if (kk && vv && !/brand|origin|place|产地|品牌|货号|code|item\s*(no|number)|model\s*(no|number)|article|supplier|factory|shop|source/i.test(kk)) props.push([kk, vv]);
     }
   }
-  const sku = (d.skus || []).find(s => s.package_info && s.package_info.weight > 0);
+  const packOf = pi => pi && (pi.weight > 0 || pi.length > 0) ? { kg: pi.weight || null, l: pi.length || null, w: pi.width || null, h: pi.height || null } : null;
+  const skus = (d.skus || []).slice(0, 300).map(x => ({ k: String(x.props_ids || ''), ngn: ngn(x.sale_price), pack: packOf(x.package_info) })).filter(x => x.k);
+  const sku = (d.skus || []).find(x => packOf(x.package_info));
   const pk = sku ? sku.package_info : null;
+  const origin = placeEn(d.delivery_info && d.delivery_info.location);
   const out = {
     priced,
     title: clean(d.title, 200),
@@ -52,7 +55,7 @@ module.exports = async (req, res) => {
     moq: (d.tiered_price_info && d.tiered_price_info.begin_num) || (d.sku_price_range && d.sku_price_range.begin_num) || null,
     unit: clean(d.offer_unit, 10),
     tiers, options, props: props.slice(0, 14),
-    pack: pk ? { kg: pk.weight || null, l: pk.length || null, w: pk.width || null, h: pk.height || null } : null
+    pack: packOf(pk), skus, origin
   };
   if (!out.title || !out.imgs.length) { res.status(502).json({ error: 'not available' }); return; }
   res.setHeader('Cache-Control', 'public, s-maxage=3600, max-age=0');

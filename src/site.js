@@ -131,6 +131,14 @@ if('IntersectionObserver' in window&&!reduce){var tio=new IntersectionObserver(f
   var si=ss.get(KI),sr=ss.get(KR);
   if(si&&sr){preview(pd,si);try{show(JSON.parse(sr))}catch(e){run(si)}}else if(si)run(si)}
 
+ /* quote list, kept in this browser only */
+ var KL='dc_quote_list';
+ var lget=function(){try{var a=JSON.parse(localStorage.getItem(KL)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+ var lset=function(a){try{localStorage.setItem(KL,JSON.stringify(a.slice(0,30)));return true}catch(e){return false}};
+ var lcount=function(){var n=lget().length;$$('[data-listn]').forEach(function(e){e.textContent='('+n+')'})};
+ lcount();
+ var dimTxt=function(pk){if(!pk)return '';var o=[];if(pk.kg)o.push(pk.kg+' kg');if(pk.l&&pk.w&&pk.h)o.push(pk.l+' \u00d7 '+pk.w+' \u00d7 '+pk.h+' cm');return o.join(', ')};
+
  /* product page */
  var pp=$('#prod');
  if(pp){var msg=$('#prmsg'),t=new URLSearchParams(location.search).get('t');
@@ -142,21 +150,51 @@ if('IntersectionObserver' in window&&!reduce){var tio=new IntersectionObserver(f
    main.innerHTML=p.imgs.map(function(u,i){return '<img src="'+esc(u)+'" alt="'+(i?'':esc(p.title))+'" referrerpolicy="no-referrer"'+(i?' loading="lazy"':'')+'>'}).join('');
    th.innerHTML=p.imgs.length>1?p.imgs.map(function(u,i){return '<button type="button" aria-label="Photo '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'}).join(''):'';
    $$('button',th).forEach(function(b,i){b.addEventListener('click',function(){main.scrollTo({left:main.clientWidth*i,behavior:'smooth'})})});
-   var unit=p.unit&&/^[a-z ]+$/i.test(p.unit)?p.unit:'piece';
-   var pr=p.ngnMin?'<b>'+naira(p.ngnMin)+(p.ngnMax&&p.ngnMax>p.ngnMin?' to '+naira(p.ngnMax):'')+'</b><span>estimated price per '+esc(unit)+'</span>':'<b>Ask for a price</b>';
-   if(p.moq)pr+='<em>Minimum order '+esc(String(p.moq))+'</em>';$('#pprice').innerHTML=pr;
+   var unit=p.unit&&/^[a-z ]+$/i.test(p.unit)?p.unit:'piece',sel={},cur=null;
+   var priceHtml=function(){var lo=p.ngnMin,hi=p.ngnMax;if(cur&&cur.ngn){lo=cur.ngn;hi=null}
+    var h=lo?'<b>'+naira(lo)+(hi&&hi>lo?' to '+naira(hi):'')+'</b><span>estimated price per '+esc(unit)+(cur&&cur.ngn?', for the options you picked':'')+'</span>':'<b>Ask for a price</b>';
+    if(p.moq)h+='<em>Minimum order '+esc(String(p.moq))+'</em>';$('#pprice').innerHTML=h};
+   var dimHtml=function(){var pk=(cur&&cur.pack)||p.pack,rows=[];
+    if(pk&&pk.kg)rows.push(['Package weight',pk.kg+' kg']);
+    if(pk&&pk.l&&pk.w&&pk.h)rows.push(['Package size',pk.l+' \u00d7 '+pk.w+' \u00d7 '+pk.h+' cm']);
+    if(p.origin)rows.push(['Ships from',p.origin+', China']);
+    var d=$('#pdim');d.innerHTML=rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');d.hidden=!rows.length};
+   var findSku=function(){var ks=Object.keys(sel);if(!p.skus||!p.skus.length||ks.length<(p.options||[]).length)return null;
+    var want=ks.map(function(k){return p.options[k].values[sel[k]].k});
+    for(var i=0;i<p.skus.length;i++){var parts=p.skus[i].k.split(';');if(want.every(function(w){return parts.indexOf(w)>=0}))return p.skus[i]}return null};
+   priceHtml();dimHtml();if(p.moq>1){$('#pqty').value=p.moq;$('#pqty').min=p.moq}
    if(p.tiers&&p.tiers.length>1)$('#ptiers').innerHTML='<div class="ptier">'+p.tiers.map(function(x){return '<div><b>'+naira(x.ngn)+'</b><span>from '+x.from+'</span></div>'}).join('')+'</div>';
-   var sel={};
    $('#popts').innerHTML=(p.options||[]).map(function(o,oi){return '<div class="popt"><p><b>'+esc(o.name)+'</b><span data-sel="'+oi+'"></span></p><div class="pchips">'+o.values.map(function(v,vi){return '<button type="button" aria-pressed="false" data-o="'+oi+'" data-v="'+vi+'">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<span>'+esc(v.name)+'</span></button>'}).join('')+'</div></div>'}).join('');
-   var setWa=function(){var parts=Object.keys(sel).map(function(k){return p.options[k].name+': '+p.options[k].values[sel[k]].name});
-    var tx='Hello Dancorp, I want a quote for this product: '+p.title+'.'+(parts.length?' Options: '+parts.join(', ')+'.':'')+(p.ngnMin?' Estimate shown: from '+naira(p.ngnMin)+'.':'')+' Product page: '+location.href+' Quantity: ';$('#pwa').href=WAB+encodeURIComponent(tx)};
+   var qty=function(){var n=parseInt($('#pqty').value,10);return n>0?n:1};
+   var optText=function(){return Object.keys(sel).map(function(k){return p.options[k].name+': '+p.options[k].values[sel[k]].name}).join(', ')};
+   var estNow=function(){return cur&&cur.ngn?cur.ngn:p.ngnMin};
+   var setWa=function(){var o=optText(),e=estNow(),pk=(cur&&cur.pack)||p.pack;
+    var tx='Hello Dancorp, I want a quote for this product: '+p.title+'.'+(o?' Options: '+o+'.':'')+' Quantity: '+qty()+'.'+(e?' Estimate shown: '+naira(e)+' each.':'')+(dimTxt(pk)?' Package: '+dimTxt(pk)+'.':'')+' Product page: '+location.href;
+    $('#pwa').href=WAB+encodeURIComponent(tx)};
    $$('#popts button').forEach(function(b){b.addEventListener('click',function(){var o=+b.dataset.o,v=+b.dataset.v;$$('#popts button[data-o="'+o+'"]').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel[o]=v;$('[data-sel="'+o+'"]').textContent=p.options[o].values[v].name;
-     var vi=p.options[o].values[v].img;if(vi){var im=$('img',main);if(im){im.src=vi;main.scrollTo({left:0})}}setWa()})});
+     var vi=p.options[o].values[v].img;if(vi){var im=$('img',main);if(im){im.src=vi;main.scrollTo({left:0})}}cur=findSku();priceHtml();dimHtml();setWa()})});
+   $('#pqty').addEventListener('input',setWa);
    setWa();
+   $('#padd').addEventListener('click',function(){var a=lget(),pk=(cur&&cur.pack)||p.pack,b=$('#padd');
+    a.push({title:p.title.slice(0,160),img:p.imgs[0],opts:optText(),qty:qty(),ngn:estNow()||null,dim:dimTxt(pk),url:location.href});
+    if(lset(a)){lcount();b.textContent='Added to your list';setTimeout(function(){b.textContent='Add to my quote list'},2200)}else b.textContent='Your browser blocked the list'});
    var rows=(p.props||[]).map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'});
-   if(p.pack&&p.pack.kg)rows.unshift('<tr><th>Package weight</th><td>'+esc(String(p.pack.kg))+' kg</td></tr>'+(p.pack.l&&p.pack.w&&p.pack.h?'<tr><th>Package size</th><td>'+[p.pack.l,p.pack.w,p.pack.h].map(String).map(esc).join(' \u00d7 ')+' cm</td></tr>':''));
    if(rows.length)$('#pdet').innerHTML='<div class="prose"><h2>Product details</h2><div class="tbl"><table><tbody>'+rows.join('')+'</tbody></table></div><p class="pqnote">Details come from the factory listing and are translated automatically. We confirm them before you order.</p></div>';
    msg.hidden=true;pp.hidden=false}).catch(fail)}
+
+ /* quote list page */
+ var ql=$('#ql');
+ if(ql){var qm=$('#qlmsg'),qa=$('#qlact');
+  var draw=function(){var a=lget();lcount();
+   if(!a.length){ql.innerHTML='';qa.hidden=true;qm.innerHTML='Your list is empty. <a href="/photo-search">Search with a photo</a> and tap Add to my quote list on any product.';return}
+   qm.textContent=a.length+(a.length===1?' product':' products')+' in your list.';qa.hidden=false;
+   ql.innerHTML=a.map(function(x,i){return '<div class="qli"><img src="'+esc(x.img||'')+'" alt="" loading="lazy" referrerpolicy="no-referrer"><div><a href="'+esc(/^https:\/\/dancorpnetwork\.com\/product\?t=[\w-]+$|^\/product\?t=[\w-]+$/.test(x.url||'')?x.url:'/photo-search')+'"><b>'+esc(x.title)+'</b></a>'+(x.opts?'<span>'+esc(x.opts)+'</span>':'')+'<span>Quantity '+esc(String(x.qty||1))+(x.ngn?' · estimate '+naira(x.ngn)+' each':'')+'</span>'+(x.dim?'<span>Package '+esc(x.dim)+'</span>':'')+'</div><button type="button" class="btn" data-rm="'+i+'" aria-label="Remove '+esc(x.title.slice(0,40))+'">Remove</button></div>'}).join('');
+   $$('[data-rm]',ql).forEach(function(b){b.addEventListener('click',function(){var a=lget();a.splice(+b.dataset.rm,1);lset(a);draw()})});
+   var tx='Hello Dancorp, I want a quote for these products:\n'+a.map(function(x,i){return (i+1)+'. '+x.title+(x.opts?' ('+x.opts+')':'')+', quantity '+(x.qty||1)+(x.ngn?', estimate '+naira(x.ngn)+' each':'')+'. '+x.url}).join('\n');
+   $('#qlwa').href=WAB+encodeURIComponent(tx)};
+  $('#qlclear').addEventListener('click',function(){lset([]);draw()});
+  draw()}
+
 })();
 
 $$('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear()});

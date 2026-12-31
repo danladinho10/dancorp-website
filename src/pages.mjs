@@ -699,6 +699,7 @@ ${phead({ crumbs, label: 'Photo search', h1: 'Find a product from a photo', lead
     <p class="pqmsg" id="psmsg" role="status" aria-live="polite">Choose a photo to start.</p>
     <p class="pqnote">Estimates cover the product only. Shipping is quoted separately.</p>
     <a class="btn" id="pswa" href="${waLink('Hello Dancorp, I want a quote for a product from a photo. I will send the photo here.')}" target="_blank" rel="noopener">Send the photo on WhatsApp instead</a>
+    <p class="plist"><a href="/quote-list">My quote list <span data-listn>(0)</span></a></p>
    </div>
   </div>
   <div class="psgrid" id="psres" aria-live="polite"></div>
@@ -722,12 +723,15 @@ export function productPage() {
    <div class="pinfo">
     <h1 id="ptitle"></h1>
     <div class="pprice" id="pprice"></div>
+    <dl class="pdim" id="pdim" hidden></dl>
     <div id="ptiers"></div>
     <div id="popts"></div>
+    <div class="pqty"><label for="pqty">Quantity</label><input id="pqty" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
     <div class="pact">
-     <a class="btn solid" id="pwa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${ICON_WA_SMALL}Get an exact quote on WhatsApp</a>
-     <a class="btn" href="/photo-search">Back to results</a>
+     <a class="btn solid" id="pwa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${ICON_WA_SMALL}Send this product to us on WhatsApp</a>
+     <button class="btn" type="button" id="padd">Add to my quote list</button>
     </div>
+    <p class="plist"><a href="/quote-list" id="plistlink">My quote list <span data-listn>(0)</span></a> · <a href="/photo-search">Back to results</a></p>
     <p class="pqnote">Prices are estimates for the product only, before shipping. We confirm the final price with you.</p>
    </div>
   </div>
@@ -735,4 +739,22 @@ export function productPage() {
  </div>
 </section>`;
   return { path: '/product', title: 'Product details | Dancorp', desc: 'Product photos, options and an estimated price in naira.', body, crumbs, noindex: true };
+}
+
+export function quoteList() {
+  const crumbs = [['/', 'Home'], ['/photo-search', 'Photo search'], ['/quote-list', 'My quote list']];
+  const body = `
+${phead({ crumbs, label: 'Quote list', h1: 'My quote list', lead: 'Products you added from photo search. Send the whole list to us on WhatsApp and we reply with one quote in naira.', cta: false })}
+<section class="doc" style="padding-top:0;border-top:0">
+ <div class="w">
+  <p class="pqmsg" id="qlmsg" role="status" aria-live="polite"></p>
+  <div class="ql" id="ql"></div>
+  <div class="pact" id="qlact" hidden>
+   <a class="btn solid" id="qlwa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${ICON_WA_SMALL}Send my list on WhatsApp</a>
+   <button class="btn" type="button" id="qlclear">Clear the list</button>
+  </div>
+  <p class="pqnote">Prices are estimates for the products only, before shipping. Your list is kept on this phone or computer only.</p>
+ </div>
+</section>`;
+  return { path: '/quote-list', title: 'My quote list | Dancorp', desc: 'Products saved from photo search, ready to send for a quote.', body, crumbs, noindex: true };
 }
